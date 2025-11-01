@@ -1,0 +1,4304 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدرسه امام حسن مجتبی</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c5aa0;
+            --secondary-color: #4CAF50;
+            --accent-color: #FF9800;
+            --light-color: #f8f9fa;
+            --dark-color: #2c3e50;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Vazir', 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+            perspective: 1000px;
+        }
+        
+        /* استایل هدر و نوار بالایی - طراحی سه بعدی */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), #1e3a6d);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 100;
+            transform-style: preserve-3d;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, 
+                rgba(255,255,255,0.4) 0%, 
+                rgba(255,255,255,0.8) 50%, 
+                rgba(255,255,255,0.4) 100%);
+            z-index: 101;
+        }
+        
+        .main-nav {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 10px;
+            margin-top: 15px;
+            box-shadow: var(--glass-shadow);
+            transform: translateZ(20px);
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            justify-content: center;
+        }
+        
+        .nav-menu li {
+            margin: 0 10px;
+            position: relative;
+        }
+        
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+        
+        .nav-menu a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .nav-menu a:hover::before {
+            left: 100%;
+        }
+        
+        .nav-menu a:hover, .nav-menu a.active {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-5px) translateZ(10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .nav-menu i {
+            margin-left: 8px;
+            transition: transform 0.3s;
+        }
+        
+        .nav-menu a:hover i {
+            transform: scale(1.2) rotate(10deg);
+        }
+        
+        .login-section {
+            text-align: left;
+        }
+        
+        .login-btn {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 30px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+            display: inline-block;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+        
+        .login-btn:hover::after {
+            transform: translateX(100%);
+        }
+        
+        .login-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+        
+        .school-name {
+            font-size: 2.2rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            background: linear-gradient(to right, #fff, #e0f7fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+        
+        .school-motto {
+            text-align: center;
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 15px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+        
+        /* استایل بخش‌های اصلی با افکت سه بعدی */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(44, 90, 160, 0.85), rgba(44, 90, 160, 0.95)), url('https://source.unsplash.com/random/1600x900/?school') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 150px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/diagmonds.png');
+            opacity: 0.1;
+            z-index: 1;
+        }
+        
+        .hero-section > .container {
+            position: relative;
+            z-index: 2;
+            transform: translateZ(30px);
+        }
+        
+        .hero-section h2 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .hero-section p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateZ(20px); }
+            50% { transform: translateY(-10px) translateZ(20px); }
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            font-weight: 800;
+            margin-bottom: 40px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--primary-color);
+            display: inline-block;
+            position: relative;
+            font-size: 2.2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent-color);
+            animation: titleUnderline 3s ease-in-out infinite;
+        }
+        
+        @keyframes titleUnderline {
+            0%, 100% { width: 50px; }
+            50% { width: 100%; }
+        }
+        
+        /* کارت‌های ویژه با افکت سه بعدی */
+        .feature-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f5f7fa 100%);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-15px) rotateX(5deg) rotateY(-5deg) scale(1.03);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            transition: all 0.5s;
+        }
+        
+        .feature-card:hover .feature-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+        
+        .feature-card h4 {
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+            font-size: 1.4rem;
+        }
+        
+        .feature-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        .content-section {
+            display: none;
+            min-height: 500px;
+            animation-duration: 0.8s;
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeInUp 0.8s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px) translateZ(-20px);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) translateZ(0);
+            }
+        }
+        
+        /* استایل مطالب روزانه با طراحی مدرن */
+        .post-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 1px solid rgba(255,255,255,0.8);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+        
+        .post-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(44, 90, 160, 0.03) 100%);
+            z-index: 0;
+        }
+        
+        .post-card:hover {
+            transform: translateY(-10px) translateZ(10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+        
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .post-date {
+            color: #666;
+            font-size: 0.9rem;
+            background: rgba(0,0,0,0.05);
+            padding: 5px 10px;
+            border-radius: 15px;
+        }
+        
+        .post-type {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(44, 90, 160, 0.3);
+        }
+        
+        .post-title {
+            color: var(--dark-color);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            line-height: 1.4;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .post-content {
+            line-height: 1.8;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+            color: #555;
+        }
+        
+        .comments-section {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 2px solid #f0f0f0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .comment-form {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .comment {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+        
+        .comment:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .comment-author {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .comment-date {
+            color: #666;
+            font-size: 0.8rem;
+        }
+        
+        /* استایل صفحه لاگین با افکت شیشه‌ای */
+        .login-container {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary-color), #1e3a6d);
+            animation: gradientBG 15s ease infinite;
+            background-size: 400% 400%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .login-form-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            width: 450px;
+            padding: 40px;
+            text-align: center;
+            animation: slideIn 0.8s ease-out;
+            border: 1px solid rgba(255,255,255,0.3);
+            position: relative;
+            z-index: 10;
+            transform-style: preserve-3d;
+        }
+        
+        .login-form-container::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+            z-index: -1;
+            border-radius: 27px;
+            animation: borderRotate 3s linear infinite;
+        }
+        
+        @keyframes borderRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes slideIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(50px) scale(0.9) rotateX(-10deg);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1) rotateX(0);
+            }
+        }
+        
+        .login-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+            border-radius: 10px 10px 0 0;
+            overflow: hidden;
+        }
+        
+        .login-tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-tab::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            transition: height 0.3s;
+            z-index: -1;
+        }
+        
+        .login-tab.active {
+            color: white;
+        }
+        
+        .login-tab.active::before {
+            height: 100%;
+        }
+        
+        .avatar {
+            margin-bottom: 25px;
+        }
+        
+        .avatar i {
+            font-size: 90px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.2));
+        }
+        
+        .login-form {
+            display: none;
+        }
+        
+        .login-form.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .login-form input[type="text"],
+        .login-form input[type="password"] {
+            width: 100%;
+            padding: 15px;
+            margin: 12px 0;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            box-sizing: border-box;
+            font-family: 'Vazir', 'Segoe UI', Tahoma, sans-serif;
+            transition: all 0.3s;
+            background: rgba(255,255,255,0.8);
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .login-form input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 15px rgba(44, 90, 160, 0.3);
+            outline: none;
+            transform: translateY(-2px);
+        }
+        
+        .login-form button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: 'Vazir', 'Segoe UI', Tahoma, sans-serif;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-top: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-form button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .login-form button:hover::before {
+            left: 100%;
+        }
+        
+        .login-form button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .back-to-site {
+            display: block;
+            margin-top: 20px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .back-to-site::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s;
+        }
+        
+        .back-to-site:hover::after {
+            width: 100%;
+        }
+        
+        .back-to-site:hover {
+            transform: translateX(-5px);
+        }
+        
+        /* استایل سیستم مدیریت با طراحی سه بعدی */
+        .main-container {
+            display: none;
+        }
+        
+        .management-sidebar {
+            background: linear-gradient(to bottom, var(--dark-color), #1a2530);
+            color: white;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            right: 0;
+            padding-top: 80px;
+            width: 300px;
+            box-shadow: 5px 0 25px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            overflow-y: auto;
+            transform: translateZ(0);
+        }
+        
+        .management-content {
+            margin-right: 300px;
+            padding: 30px;
+            padding-top: 100px;
+            min-height: 100vh;
+            background: #f8f9fa;
+        }
+        
+        .management-navbar {
+            background: linear-gradient(to right, var(--primary-color), #2980b9);
+            color: white;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            z-index: 90;
+            padding: 20px 30px;
+            margin-right: 300px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9);
+            padding: 15px 25px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: right 0.5s;
+        }
+        
+        .nav-link:hover::before {
+            right: 100%;
+        }
+        
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: white;
+            transform: translateX(-10px) translateZ(5px);
+        }
+        
+        .nav-link.active {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transform: translateX(-5px) translateZ(5px);
+        }
+        
+        .nav-link i {
+            width: 25px;
+            text-align: center;
+            margin-left: 10px;
+            transition: transform 0.3s;
+        }
+        
+        .nav-link:hover i {
+            transform: scale(1.2);
+        }
+        
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        .student-card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.4s, box-shadow 0.4s;
+            margin-bottom: 25px;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+        
+        .student-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        .student-card:hover {
+            transform: translateY(-10px) rotateX(5deg) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .report-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+            border: 2px solid #e0e0e0;
+            transform-style: preserve-3d;
+        }
+        
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .report-table th, .report-table td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .report-table th {
+            background: linear-gradient(to right, var(--primary-color), #3a6bc0);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .report-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .report-table tr:hover {
+            background-color: #e9ecef;
+            transform: scale(1.01);
+            transition: all 0.3s;
+        }
+        
+        .footer {
+            background: linear-gradient(to right, var(--dark-color), #34495e);
+            color: white;
+            padding: 50px 0 25px;
+            margin-top: 70px;
+            position: relative;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: linear-gradient(135deg, var(--secondary-color), #66bb6a);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transform: translateX(-150%) translateZ(0);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .notification.show {
+            transform: translateX(0) translateZ(0);
+        }
+        
+        /* استایل‌های جدید برای بخش دریافت کارنامه */
+        .report-access-container {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .report-access-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/cubes.png');
+            opacity: 0.1;
+        }
+        
+        .report-access-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            padding: 50px;
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            border: 1px solid rgba(255,255,255,0.3);
+            transform-style: preserve-3d;
+            animation: cardFloat 6s ease-in-out infinite;
+        }
+        
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0) translateZ(20px); }
+            50% { transform: translateY(-10px) translateZ(20px); }
+        }
+        
+        .report-access-icon {
+            font-size: 5rem;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+        }
+        
+        .report-access-title {
+            color: var(--dark-color);
+            font-weight: 800;
+            margin-bottom: 15px;
+            font-size: 2rem;
+        }
+        
+        .report-access-subtitle {
+            color: #666;
+            margin-bottom: 35px;
+            font-size: 1.1rem;
+        }
+        
+        .form-floating {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .form-floating label {
+            color: #666;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), #3a6bc0);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* استایل‌های جدید برای سیستم مدیریت */
+        .stats-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+            transition: transform 0.4s, box-shadow 0.4s;
+            border-left: 5px solid var(--primary-color);
+            transform-style: preserve-3d;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-10px) rotateY(5deg) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        
+        .stats-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+        }
+        
+        .stats-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .stats-label {
+            color: #666;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .btn-sm {
+            padding: 8px 20px;
+            font-size: 0.9rem;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+        
+        .btn-sm:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .modal-content {
+            border-radius: 25px;
+            border: none;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+        
+        .modal-header {
+            background: linear-gradient(to right, var(--primary-color), #2980b9);
+            color: white;
+            border-radius: 25px 25px 0 0;
+            border: none;
+            padding: 20px 30px;
+        }
+        
+        .subject-checkbox {
+            margin: 8px 15px;
+            display: inline-block;
+        }
+        
+        .grade-form {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            transform-style: preserve-3d;
+        }
+        
+        .subject-input {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .subject-input .coefficient {
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            background: var(--accent-color);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        /* استایل‌های جدید برای بخش ثبت نمرات */
+        .grade-input-container {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .grade-input-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .grade-input-group:hover {
+            background: rgba(0,0,0,0.03);
+            transform: translateX(5px);
+        }
+
+        .grade-input-group label {
+            min-width: 150px;
+            margin-left: 15px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .grade-input {
+            width: 80px;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            margin-left: 10px;
+        }
+
+        .grade-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 10px rgba(44, 90, 160, 0.2);
+            transform: scale(1.05);
+        }
+
+        /* استایل‌های سیستم مدیریت مطالب */
+        .content-management-sidebar {
+            background: linear-gradient(to bottom, #8e44ad, #6c3483);
+        }
+
+        .post-management-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: all 0.4s;
+            transform-style: preserve-3d;
+        }
+
+        .post-management-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .comment-management {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .comment-management:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .comment-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .post-editor {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+
+        /* افکت‌های اسکرول */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* استایل جدید برای بخش کارکنان مدرسه */
+        .staff-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f5f7fa 100%);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+        
+        .staff-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+        }
+        
+        .staff-card:hover {
+            transform: translateY(-10px) rotateX(5deg) rotateY(-5deg) scale(1.03);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        
+        .staff-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .staff-name {
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--dark-color);
+            font-size: 1.2rem;
+        }
+        
+        .staff-position {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .staff-description {
+            color: #666;
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+
+        /* طراحی جدید و جذاب‌تر برای سایت */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(44, 90, 160, 0.85), rgba(44, 90, 160, 0.95)), url('https://source.unsplash.com/random/1600x900/?school,education') no-repeat center center;
+            background-size: cover;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/diamond-upholstery.png');
+            opacity: 0.1;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            background: linear-gradient(to right, #fff, #e0f7fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .floating-shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape-1 {
+            width: 100px;
+            height: 100px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            left: 80%;
+            animation-delay: 2s;
+        }
+
+        .shape-3 {
+            width: 80px;
+            height: 80px;
+            top: 80%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        .shape-4 {
+            width: 120px;
+            height: 120px;
+            top: 30%;
+            left: 70%;
+            animation-delay: 1s;
+        }
+
+        .shape-5 {
+            width: 90px;
+            height: 90px;
+            top: 70%;
+            left: 40%;
+            animation-delay: 3s;
+        }
+
+        .feature-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/brilliant.png');
+            opacity: 0.05;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-item {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+
+        .feature-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+        }
+
+        .feature-item:hover {
+            transform: translateY(-15px) rotateX(5deg) rotateY(-5deg) scale(1.03);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            transition: all 0.5s;
+        }
+
+        .feature-item:hover .feature-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .feature-title {
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+            font-size: 1.4rem;
+        }
+
+        .feature-description {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* استایل‌های جدید برای سیستم نمرات پیشرفته */
+        .grade-period-selector {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+
+        .grade-input-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 10px;
+            transition: all 0.3s;
+            background: #f8f9fa;
+        }
+
+        .grade-input-row:hover {
+            background: rgba(0,0,0,0.03);
+            transform: translateX(5px);
+        }
+
+        .grade-input-row label {
+            min-width: 150px;
+            margin-left: 15px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .grade-input-small {
+            width: 80px;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            margin-left: 10px;
+        }
+
+        .grade-input-small:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 10px rgba(44, 90, 160, 0.2);
+            transform: scale(1.05);
+        }
+
+        .grade-final {
+            background: #e8f5e9;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        .report-period-selector {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .management-sidebar {
+                width: 100%;
+                transform: translateX(100%);
+                transition: transform 0.5s;
+            }
+            
+            .management-sidebar.open {
+                transform: translateX(0);
+            }
+            
+            .management-content, .management-navbar {
+                margin-right: 0;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+            }
+            
+            .nav-menu li {
+                margin: 8px 0;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .grade-input-group, .grade-input-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .grade-input-group label, .grade-input-row label {
+                margin-bottom: 8px;
+                margin-left: 0;
+            }
+            
+            .hero-section h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-section p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .report-card, .report-card * {
+                visibility: visible;
+            }
+            .report-card {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none;
+                border: none;
+            }
+            .print-btn, .sidebar, .navbar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- نوتیفیکیشن -->
+    <div class="notification" id="notification">
+        <i class="fas fa-bell me-2"></i>
+        <span id="notificationText"></span>
+    </div>
+
+    <!-- صفحه اصلی سایت -->
+    <div id="mainSite">
+        <!-- هدر -->
+        <header class="header">
+            <div class="container">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-school fa-2x me-3"></i>
+                        <div>
+                            <h1 class="school-name m-0">مدرسه امام حسن مجتبی</h1>
+                            <p class="school-motto m-0">پرورش انسان‌های عالم، متعهد و مسئولیت‌پذیر</p>
+                        </div>
+                    </div>
+                    <div class="login-section">
+                        <a href="#" class="login-btn" id="showLoginBtn">
+                            <i class="fas fa-sign-in-alt me-2"></i>ورود پرسنل
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- منوی اصلی -->
+                <nav class="main-nav">
+                    <ul class="nav-menu">
+                        <li><a href="#" class="active" data-section="home"><i class="fas fa-home"></i> خانه</a></li>
+                        <li><a href="#" data-section="content"><i class="fas fa-newspaper"></i> مطالب روزانه و مناسبت‌ها</a></li>
+                        <li><a href="#" data-section="report"><i class="fas fa-graduation-cap"></i> دریافت کارنامه</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <!-- بخش اصلی محتوا -->
+        <div class="content-section active" id="home-section">
+            <section class="hero-section">
+                <div class="floating-shapes">
+                    <div class="floating-shape shape-1"></div>
+                    <div class="floating-shape shape-2"></div>
+                    <div class="floating-shape shape-3"></div>
+                    <div class="floating-shape shape-4"></div>
+                    <div class="floating-shape shape-5"></div>
+                </div>
+                <div class="container">
+                    <div class="hero-content">
+                        <h2 class="hero-title">به مدرسه امام حسن مجتبی خوش آمدید</h2>
+                        <p class="hero-subtitle">مدرسه‌ای با بیش از ۲۰ سال سابقه درخشان در زمینه آموزش و پرورش</p>
+                        <div class="mt-5">
+                            <a href="#features" class="btn btn-primary btn-lg me-3">
+                                <i class="fas fa-play-circle me-2"></i>معرفی مدرسه
+                            </a>
+                            <a href="#content" class="btn btn-outline-light btn-lg" id="latestNewsBtn">
+                                <i class="fas fa-newspaper me-2"></i>آخرین اخبار
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- بخش ویژگی‌ها -->
+            <section class="feature-section" id="features">
+                <div class="container">
+                    <h2 class="section-title">ویژگی‌های مدرسه</h2>
+                    <div class="feature-grid">
+                        <div class="feature-item fade-in">
+                            <div class="feature-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <h4 class="feature-title">کادر آموزشی مجرب</h4>
+                            <p class="feature-description">دارای معلمان با تجربه و متخصص در تمامی دروس با سابقه آموزشی درخشان</p>
+                        </div>
+                        <div class="feature-item fade-in">
+                            <div class="feature-icon">
+                                <i class="fas fa-flask"></i>
+                            </div>
+                            <h4 class="feature-title">آزمایشگاه‌های مجهز</h4>
+                            <p class="feature-description">آزمایشگاه‌های فیزیک، شیمی و زیست‌شناسی با استانداردهای روز و تجهیزات پیشرفته</p>
+                        </div>
+                        <div class="feature-item fade-in">
+                            <div class="feature-icon">
+                                <i class="fas fa-futbol"></i>
+                            </div>
+                            <h4 class="feature-title">امکانات ورزشی</h4>
+                            <p class="feature-description">سالن ورزشی سرپوشیده و زمین چمن با امکانات کامل برای فعالیت‌های ورزشی متنوع</p>
+                        </div>
+                        <div class="feature-item fade-in">
+                            <div class="feature-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <h4 class="feature-title">کتابخانه غنی</h4>
+                            <p class="feature-description">کتابخانه‌ای با هزاران جلد کتاب در زمینه‌های مختلف علمی، ادبی و فرهنگی</p>
+                        </div>
+                        <div class="feature-item fade-in">
+                            <div class="feature-icon">
+                                <i class="fas fa-laptop"></i>
+                            </div>
+                            <h4 class="feature-title">کلاس‌های هوشمند</h4>
+                            <p class="feature-description">کلاس‌های مجهز به سیستم‌های هوشمند آموزشی و اینترنت پرسرعت</p>
+                        </div>
+                        <div class="feature-item fade-in">
+                            <div class="feature-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <h4 class="feature-title">مشاوره تحصیلی</h4>
+                            <p class="feature-description">ارائه خدمات مشاوره‌ای توسط مشاوران متخصص و با تجربه</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- بخش جدید: کارکنان مدرسه -->
+            <section class="py-5" id="staff">
+                <div class="container">
+                    <h2 class="section-title">کارکنان مدرسه</h2>
+                    <div class="row">
+                        <div class="col-md-4 mb-4 fade-in">
+                            <div class="staff-card">
+                                <div class="staff-avatar">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <h4 class="staff-name">دکتر محمد رضایی</h4>
+                                <p class="staff-position">مدیر مدرسه</p>
+                                <p class="staff-description">دارای ۲۰ سال سابقه مدیریت آموزشی و دکترای مدیریت آموزشی از دانشگاه تهران</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4 fade-in">
+                            <div class="staff-card">
+                                <div class="staff-avatar">
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                </div>
+                                <h4 class="staff-name">فاطمه زارعی</h4>
+                                <p class="staff-position">معاون آموزشی</p>
+                                <p class="staff-description">کارشناس ارشد برنامه‌ریزی آموزشی با ۱۵ سال سابقه در حوزه آموزش و پرورش</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4 fade-in">
+                            <div class="staff-card">
+                                <div class="staff-avatar">
+                                    <i class="fas fa-user-graduate"></i>
+                                </div>
+                                <h4 class="staff-name">امید بیرامی</h4>
+                                <p class="staff-position">دبیر شیمی</p>
+                                <p class="staff-description">کارشناس ارشد شیمی با ۱۲ سال سابقه تدریس و مولف کتاب‌های کمک آموزشی</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-4">
+                        <div class="col-md-6 mb-4 fade-in">
+                            <div class="staff-card">
+                                <div class="staff-avatar">
+                                    <i class="fas fa-user-md"></i>
+                                </div>
+                                <h4 class="staff-name">زهرا احمدی</h4>
+                                <p class="staff-position">مشاور تحصیلی</p>
+                                <p class="staff-description">کارشناس ارشد روانشناسی تربیتی با ۱۰ سال سابقه مشاوره دانش آموزی</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4 fade-in">
+                            <div class="staff-card">
+                                <div class="staff-avatar">
+                                    <i class="fas fa-book-reader"></i>
+                                </div>
+                                <h4 class="staff-name">محسن کریمی</h4>
+                                <p class="staff-position">مسئول کتابخانه</p>
+                                <p class="staff-description">کارشناس علم اطلاعات و دانش شناسی با ۸ سال سابقه در مدیریت کتابخانه</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- بخش مطالب روزانه -->
+        <div class="content-section" id="content-section">
+            <section class="py-5">
+                <div class="container">
+                    <h2 class="section-title">مطالب روزانه و مناسبت‌ها</h2>
+                    <div id="postsContainer">
+                        <!-- مطالب به صورت داینامیک اضافه خواهند شد -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- بخش دریافت کارنامه -->
+        <div class="content-section" id="report-section">
+            <section class="report-access-container">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-md-6">
+                            <div class="report-access-card">
+                                <div class="report-access-icon">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <h2 class="report-access-title">دریافت کارنامه تحصیلی</h2>
+                                <p class="report-access-subtitle">برای مشاهده کارنامه خود، لطفاً اطلاعات زیر را وارد کنید</p>
+                                
+                                <form id="studentLoginForm">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="studentUsername" placeholder="کد ملی" required>
+                                        <label for="studentUsername"><i class="fas fa-id-card me-2"></i>کد ملی دانش آموز</label>
+                                    </div>
+                                    
+                                    <div class="form-floating">
+                                        <input type="password" class="form-control" id="studentPassword" placeholder="رمز ورود" required>
+                                        <label for="studentPassword"><i class="fas fa-lock me-2"></i>رمز ورود (کد ملی)</label>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn btn-primary w-100 mt-3">
+                                        <i class="fas fa-download me-2"></i>مشاهده کارنامه
+                                    </button>
+                                </form>
+                                
+                                <div class="mt-4">
+                                    <small class="text-muted">
+                                        <i class="fas fa-info-circle me-2"></i>
+                                        نام کاربری و رمز عبور شما کد ملی شماست
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- کارنامه دانش آموز - اضافه شده -->
+            <div id="studentReportCard" class="report-card mt-4" style="display: none;">
+                <!-- کارنامه اینجا نمایش داده می‌شود -->
+            </div>
+        </div>
+
+        <!-- فوتر -->
+        <footer class="footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <h4>مدرسه امام حسن مجتبی</h4>
+                        <p><i class="fas fa-map-marker-alt me-2"></i>آدرس: تهران، خیابان ولیعصر، کوچه فلان</p>
+                        <p><i class="fas fa-phone me-2"></i>تلفن: ۰۲۱-۱۲۳۴۵۶۷۸</p>
+                        <p><i class="fas fa-envelope me-2"></i>ایمیل: info@hasan-school.ir</p>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <h4>لینک‌های مفید</h4>
+                        <ul class="list-unstyled">
+                            <li><a href="#" class="text-light"><i class="fas fa-external-link-alt me-2"></i>آموزش و پرورش</a></li>
+                            <li><a href="#" class="text-light"><i class="fas fa-external-link-alt me-2"></i>سامانه سناد</a></li>
+                            <li><a href="#" class="text-light"><i class="fas fa-external-link-alt me-2"></i>سامانه همگام</a></li>
+                            <li><a href="#" class="text-light"><i class="fas fa-external-link-alt me-2"></i>کانال مدرسه</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <h4>شبکه‌های اجتماعی</h4>
+                        <div class="social-links">
+                            <a href="#" class="text-light me-3 social-icon"><i class="fab fa-instagram fa-2x"></i></a>
+                            <a href="#" class="text-light me-3 social-icon"><i class="fab fa-telegram fa-2x"></i></a>
+                            <a href="#" class="text-light me-3 social-icon"><i class="fab fa-whatsapp fa-2x"></i></a>
+                            <a href="#" class="text-light social-icon"><i class="fab fa-youtube fa-2x"></i></a>
+                        </div>
+                        <div class="mt-4">
+                            <h5>عضویت در خبرنامه</h5>
+                            <div class="input-group mt-2">
+                                <input type="email" class="form-control" placeholder="ایمیل خود را وارد کنید">
+                                <button class="btn btn-primary">عضویت</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <p class="text-center mb-0">© ۱۴۰۲ کلیه حقوق برای مدرسه امام حسن مجتبی محفوظ است.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- صفحه لاگین پرسنل -->
+    <div id="loginPage" class="login-container" style="display: none;">
+        <div class="login-form-container">
+            <div class="avatar">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <h3 class="mb-4">ورود به سامانه</h3>
+            
+            <div class="login-tabs">
+                <div class="login-tab active" data-tab="teacher">معلمین</div>
+                <div class="login-tab" data-tab="cultural">فرهنگی</div>
+            </div>
+            
+            <form id="teacherLoginForm" class="login-form active">
+                <input type="text" name="username" placeholder="نام کاربری" required>
+                <input type="password" name="password" placeholder="رمز عبور" required>
+                <button type="submit">ورود به سامانه مدیریت مدرسه</button>
+            </form>
+            
+            <form id="culturalLoginForm" class="login-form">
+                <input type="text" name="username" placeholder="نام کاربری" required>
+                <input type="password" name="password" placeholder="رمز عبور" required>
+                <button type="submit">ورود به مدیریت مطالب</button>
+            </form>
+            
+            <a href="#" class="back-to-site" id="backToSite">
+                <i class="fas fa-arrow-right me-2"></i>بازگشت به سایت
+            </a>
+        </div>
+    </div>
+
+    <!-- سیستم مدیریت مدرسه -->
+    <div id="managementSystem" class="main-container">
+        <div class="management-sidebar">
+            <h4 class="text-center mb-4" id="systemTitle">سامانه مدیریت مدرسه</h4>
+            <ul class="nav flex-column" id="managementMenu">
+                <!-- منو به صورت داینامیک اضافه خواهد شد -->
+            </ul>
+        </div>
+
+        <div class="management-navbar">
+            <div class="d-flex justify-content-between align-items-center w-100">
+                <h4 class="m-0" id="navbarTitle">سامانه مدیریت مدرسه امام حسن مجتبی</h4>
+                <div class="user-menu d-flex align-items-center">
+                    <div class="user-avatar me-2">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <span id="userName">کاربر</span> - 
+                    <span id="userRole">سمت</span>
+                    <button class="btn btn-sm btn-light me-2" id="changePasswordBtn">
+                        <i class="fas fa-key me-1"></i> تغییر رمز
+                    </button>
+                    <button class="btn btn-sm btn-light me-2" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt me-1"></i> خروج
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="management-content">
+            <!-- پیشخوان -->
+            <div id="dashboard" class="section active">
+                <h3>پیشخوان مدیریت</h3>
+                <div class="row" id="dashboardContent">
+                    <!-- آمارها به صورت داینامیک اضافه خواهند شد -->
+                </div>
+            </div>
+
+            <!-- مدیریت دانش آموزان -->
+            <div id="students" class="section">
+                <h3>مدیریت دانش آموزان</h3>
+                <div class="d-flex justify-content-end mb-3">
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#studentModal">
+                        <i class="fas fa-plus me-2"></i>ایجاد دانش آموز جدید
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>نام دانش آموز</th>
+                                <th>کد ملی</th>
+                                <th>نام پدر</th>
+                                <th>پایه</th>
+                                <th>رشته</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTable">
+                            <!-- دانش آموزان به صورت داینامیک اضافه خواهند شد -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- جزئیات دانش آموز -->
+                <div id="studentDetails" class="report-card mt-4" style="display: none;">
+                    <!-- جزئیات دانش آموز اینجا نمایش داده می‌شود -->
+                </div>
+            </div>
+
+            <!-- مدیریت معلمین -->
+            <div id="teachers" class="section">
+                <h3>مدیریت معلمین</h3>
+                <div class="d-flex justify-content-end mb-3">
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#teacherModal">
+                        <i class="fas fa-plus me-2"></i>افزودن معلم جدید
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>نام معلم</th>
+                                <th>نام کاربری</th>
+                                <th>عنوان شغلی</th>
+                                <th>دروس</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teachersTable">
+                            <!-- معلمین به صورت داینامیک اضافه خواهند شد -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ثبت نمرات -->
+            <div id="grades" class="section">
+                <h3>ثبت نمرات</h3>
+                <div class="grade-form">
+                    <div class="grade-period-selector">
+                        <div class="row mb-4">
+                            <div class="col-md-4">
+                                <label class="form-label">پایه</label>
+                                <select class="form-select" id="gradeSelect">
+                                    <option value="">انتخاب پایه</option>
+                                    <option value="10">دهم</option>
+                                    <option value="11">یازدهم</option>
+                                    <option value="12">دوازدهم</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">رشته</label>
+                                <select class="form-select" id="fieldSelect" disabled>
+                                    <option value="">ابتدا پایه را انتخاب کنید</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">دانش آموز</label>
+                                <select class="form-select" id="studentSelect" disabled>
+                                    <option value="">ابتدا پایه و رشته را انتخاب کنید</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="form-label">دوره تحصیلی</label>
+                                <select class="form-select" id="gradePeriod">
+                                    <option value="midterm1">میان نوبت اول</option>
+                                    <option value="term1">نوبت اول</option>
+                                    <option value="midterm2">میان نوبت دوم</option>
+                                    <option value="term2">نوبت دوم</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="subjectsContainer">
+                        <div class="alert alert-info">
+                            لطفاً ابتدا پایه، رشته و دانش آموز را انتخاب کنید
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between align-items-center mt-4">
+                        <button class="btn btn-success" id="saveGradesBtn">
+                            <i class="fas fa-save me-2"></i>ذخیره نمرات
+                        </button>
+                        <span class="badge bg-primary fs-6" id="averageDisplay">
+                            معدل: ۰
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- تایید کارنامه ها -->
+            <div id="report-confirm" class="section">
+                <h3>تایید کارنامه‌ها</h3>
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>
+                    در این بخش می‌توانید کارنامه دانش آموزان را برای نمایش در بخش دریافت کارنامه تایید کنید.
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>نام دانش آموز</th>
+                                <th>کد ملی</th>
+                                <th>پایه</th>
+                                <th>رشته</th>
+                                <th>وضعیت کارنامه</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportConfirmTable">
+                            <!-- دانش آموزان برای تایید کارنامه -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- نمایش کارنامه ها -->
+            <div id="report-display" class="section">
+                <h3>نمایش کارنامه‌ها</h3>
+                <div class="report-period-selector">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label class="form-label">پایه</label>
+                            <select class="form-select" id="reportGradeSelect">
+                                <option value="">انتخاب پایه</option>
+                                <option value="10">دهم</option>
+                                <option value="11">یازدهم</option>
+                                <option value="12">دوازدهم</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">رشته</label>
+                            <select class="form-select" id="reportFieldSelect" disabled>
+                                <option value="">ابتدا پایه را انتخاب کنید</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">دوره تحصیلی</label>
+                            <select class="form-select" id="reportPeriodSelect">
+                                <option value="midterm1">میان نوبت اول</option>
+                                <option value="term1">نوبت اول</option>
+                                <option value="midterm2">میان نوبت دوم</option>
+                                <option value="term2">نوبت دوم</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <button class="btn btn-primary" id="loadReportsBtn">
+                            <i class="fas fa-search me-2"></i>بارگذاری کارنامه‌ها
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="reportsContainer">
+                    <!-- کارنامه‌ها اینجا نمایش داده می‌شوند -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- سیستم مدیریت مطالب -->
+    <div id="contentManagementSystem" class="main-container">
+        <div class="management-sidebar content-management-sidebar">
+            <h4 class="text-center mb-4">سامانه مدیریت مطالب</h4>
+            <ul class="nav flex-column" id="contentManagementMenu">
+                <!-- منو به صورت داینامیک اضافه خواهد شد -->
+            </ul>
+        </div>
+
+        <div class="management-navbar" style="background: linear-gradient(to right, #8e44ad, #9b59b6);">
+            <div class="d-flex justify-content-between align-items-center w-100">
+                <h4 class="m-0">سامانه مدیریت مطالب مدرسه امام حسن مجتبی</h4>
+                <div class="user-menu d-flex align-items-center">
+                    <div class="user-avatar me-2">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <span id="contentUserName">کاربر</span> - 
+                    <span id="contentUserRole">مدیر محتوا</span>
+                    <button class="btn btn-sm btn-light me-2" id="contentChangePasswordBtn">
+                        <i class="fas fa-key me-1"></i> تغییر رمز
+                    </button>
+                    <button class="btn btn-sm btn-light me-2" id="contentLogoutBtn">
+                        <i class="fas fa-sign-out-alt me-1"></i> خروج
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="management-content">
+            <!-- پیشخوان مدیریت مطالب -->
+            <div id="contentDashboard" class="section active">
+                <h3>پیشخوان مدیریت مطالب</h3>
+                <div class="row" id="contentDashboardContent">
+                    <!-- آمارهای مدیریت مطالب -->
+                </div>
+            </div>
+
+            <!-- مدیریت مطالب -->
+            <div id="contentPosts" class="section">
+                <h3>مدیریت مطالب و اخبار</h3>
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <button class="btn btn-primary" id="addPostBtn">
+                        <i class="fas fa-plus me-2"></i> افزودن مطلب جدید
+                    </button>
+                </div>
+                <div id="postsManagementContainer">
+                    <!-- مطالب برای مدیریت -->
+                </div>
+            </div>
+
+            <!-- مدیریت کامنت‌ها -->
+            <div id="contentComments" class="section">
+                <h3>مدیریت نظرات</h3>
+                <div id="commentsManagementContainer">
+                    <!-- نظرات برای مدیریت -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال تغییر رمز عبور -->
+    <div class="modal fade" id="changePasswordModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">تغییر رمز عبور</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="changePasswordForm">
+                        <div class="mb-3">
+                            <label for="currentPassword" class="form-label">رمز عبور فعلی</label>
+                            <input type="password" class="form-control" id="currentPassword" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="newPassword" class="form-label">رمز عبور جدید</label>
+                            <input type="password" class="form-control" id="newPassword" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="confirmPassword" class="form-label">تکرار رمز عبور جدید</label>
+                            <input type="password" class="form-control" id="confirmPassword" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">انصراف</button>
+                    <button type="button" class="btn btn-primary" id="savePasswordBtn">ذخیره رمز جدید</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال مدیریت معلمین -->
+    <div class="modal fade" id="teacherModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="teacherModalTitle">افزودن معلم جدید</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="teacherForm">
+                        <input type="hidden" id="teacherId">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="teacherName" class="form-label">نام و نام خانوادگی</label>
+                                    <input type="text" class="form-control" id="teacherName" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="teacherUsername" class="form-label">نام کاربری</label>
+                                    <input type="text" class="form-control" id="teacherUsername" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="teacherPassword" class="form-label">رمز عبور</label>
+                                    <input type="password" class="form-control" id="teacherPassword" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="teacherRole" class="form-label">عنوان شغلی</label>
+                                    <input type="text" class="form-control" id="teacherRole" placeholder="مثال: دبیر ریاضی" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">دروس مربوطه (تیک بزنید)</label>
+                            <div id="subjectsCheckbox" style="max-height: 200px; overflow-y: auto; padding: 15px; border: 1px solid #ddd; border-radius: 8px;">
+                                <!-- دروس به صورت داینامیک اضافه خواهند شد -->
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">انصراف</button>
+                    <button type="button" class="btn btn-primary" id="saveTeacherBtn">ذخیره</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال مدیریت دانش آموزان -->
+    <div class="modal fade" id="studentModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="studentModalTitle">ایجاد دانش آموز جدید</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="studentForm">
+                        <input type="hidden" id="studentId">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="studentName" class="form-label">نام و نام خانوادگی</label>
+                                    <input type="text" class="form-control" id="studentName" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="studentCode" class="form-label">کد ملی</label>
+                                    <input type="text" class="form-control" id="studentCode" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="studentFather" class="form-label">نام پدر</label>
+                                    <input type="text" class="form-control" id="studentFather" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="studentGrade" class="form-label">پایه</label>
+                                    <select class="form-select" id="studentGrade" required>
+                                        <option value="">انتخاب پایه</option>
+                                        <option value="10">دهم</option>
+                                        <option value="11">یازدهم</option>
+                                        <option value="12">دوازدهم</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="studentField" class="form-label">رشته</label>
+                                    <select class="form-select" id="studentField" required>
+                                        <option value="">انتخاب رشته</option>
+                                        <option value="riazi">ریاضی</option>
+                                        <option value="tajrobi">تجربی</option>
+                                        <option value="ensani">انسانی</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">انصراف</button>
+                    <button type="button" class="btn btn-primary" id="saveStudentBtn">ذخیره</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال مدیریت مطالب -->
+    <div class="modal fade" id="postModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="postModalTitle">افزودن مطلب جدید</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="postForm">
+                        <input type="hidden" id="postId">
+                        <div class="mb-3">
+                            <label for="postTitle" class="form-label">عنوان مطلب</label>
+                            <input type="text" class="form-control" id="postTitle" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="postContent" class="form-label">محتوای مطلب</label>
+                            <textarea class="form-control" id="postContent" rows="6" required></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="postType" class="form-label">نوع مطلب</label>
+                                    <select class="form-select" id="postType" required>
+                                        <option value="news">خبر</option>
+                                        <option value="event">مناسبت</option>
+                                        <option value="announcement">اطلاعیه</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="postDate" class="form-label">تاریخ انتشار</label>
+                                    <input type="text" class="form-control" id="postDate" required>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">انصراف</button>
+                    <button type="button" class="btn btn-primary" id="savePostBtn">ذخیره</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // اطلاعات پایه
+        const subjectsByGradeField = {
+            "10-riazi": [
+                { id: 'hendese', name: 'هندسه', coefficient: 3 },
+                { id: 'joghrafi', name: 'جغرافیا', coefficient: 2 },
+                { id: 'farsi', name: 'فارسی', coefficient: 2 },
+                { id: 'defaei', name: 'دفاعی', coefficient: 1 },
+                { id: 'riazi', name: 'ریاضی', coefficient: 4 },
+                { id: 'fizik', name: 'فیزیک', coefficient: 3 },
+                { id: 'zaban', name: 'زبان', coefficient: 2 },
+                { id: 'shimi', name: 'شیمی', coefficient: 3 },
+                { id: 'arabi', name: 'عربی', coefficient: 2 },
+                { id: 'suad', name: 'سواد رسانه', coefficient: 1 },
+                { id: 'dini', name: 'دینی', coefficient: 2 }
+            ],
+            "10-tajrobi": [
+                { id: 'joghrafi', name: 'جغرافیا', coefficient: 2 },
+                { id: 'farsi', name: 'فارسی', coefficient: 2 },
+                { id: 'zist', name: 'زیست شناسی', coefficient: 4 },
+                { id: 'zaban', name: 'زبان', coefficient: 2 },
+                { id: 'riazi', name: 'ریاضی', coefficient: 3 },
+                { id: 'shimi', name: 'شیمی', coefficient: 3 },
+                { id: 'fizik', name: 'فیزیک', coefficient: 3 },
+                { id: 'suad', name: 'سواد رسانه', coefficient: 1 },
+                { id: 'defaei', name: 'دفاعی', coefficient: 1 },
+                { id: 'arabi', name: 'عربی', coefficient: 2 }
+            ],
+            "10-ensani": [
+                { id: 'farsi', name: 'فارسی', coefficient: 3 },
+                { id: 'jamee', name: 'جامعه شناسی', coefficient: 3 },
+                { id: 'eghtesad', name: 'اقتصاد', coefficient: 2 },
+                { id: 'tarikh', name: 'تاریخ', coefficient: 3 },
+                { id: 'riazi', name: 'ریاضی', coefficient: 2 },
+                { id: 'zaban', name: 'زبان', coefficient: 2 },
+                { id: 'defaei', name: 'دفاعی', coefficient: 1 },
+                { id: 'mantegh', name: 'منطق', coefficient: 2 },
+                { id: 'fanon', name: 'فنون', coefficient: 3 },
+                { id: 'dini', name: 'دینی', coefficient: 2 },
+                { id: 'suad', name: 'سواد رسانه', coefficient: 1 },
+                { id: 'joghrafi', name: 'جغرافیا', coefficient: 2 }
+            ],
+            "11-riazi": [
+                { id: 'shimi', name: 'شیمی', coefficient: 3 },
+                { id: 'zaban', name: 'زبان', coefficient: 2 },
+                { id: 'hendese', name: 'هندسه', coefficient: 3 },
+                { id: 'zamin', name: 'زمین شناسی', coefficient: 1 },
+                { id: 'fizik', name: 'فیزیک', coefficient: 3 },
+                { id: 'hesaban', name: 'حسابان', coefficient: 4 },
+                { id: 'farsi', name: 'فارسی', coefficient: 2 },
+                { id: 'ensan', name: 'انسان و محیط', coefficient: 1 },
+                { id: 'honar', name: 'هنر', coefficient: 1 },
+                { id: 'tarikh', name: 'تاریخ', coefficient: 2 },
+                { id: 'dini', name: 'دینی', coefficient: 2 },
+                { id: 'arabi', name: 'عربی', coefficient: 2 },
+                { id: 'amar', name: 'آمار', coefficient: 2 }
+            ],
+        };
+
+        // اطلاعات کاربران - اصلاح شده برای تفکیک دسترسی‌ها
+        const users = {
+            teachers: [
+                { 
+                    id: 1,
+                    username: "admin", 
+                    password: "admin123", 
+                    name: "مدیر سیستم", 
+                    role: "مدیر",
+                    type: "teacher",
+                    permissions: ["all"] // مدیر دسترسی کامل دارد
+                },
+                { 
+                    id: 2,
+                    username: "1234", 
+                    password: "1234", 
+                    name: "مدیر دوم", 
+                    role: "مدیر",
+                    type: "teacher",
+                    permissions: ["all"] // مدیر دوم دسترسی کامل دارد
+                },
+                { 
+                    id: 3,
+                    username: "shimi", 
+                    password: "shimi123", 
+                    name: "امید بیرامی", 
+                    role: "دبیر شیمی",
+                    type: "teacher",
+                    permissions: ["grades"],
+                    subjects: ["shimi"] // معلم شیمی فقط درس شیمی را دارد
+                },
+                { 
+                    id: 4,
+                    username: "riazi", 
+                    password: "riazi123", 
+                    name: "محمد حسینی", 
+                    role: "دبیر ریاضی",
+                    type: "teacher",
+                    permissions: ["grades"],
+                    subjects: ["riazi", "hendese"] // معلم ریاضی دروس ریاضی و هندسه را دارد
+                }
+            ],
+            cultural: [
+                { 
+                    id: 1,
+                    username: "content", 
+                    password: "content123", 
+                    name: "محمد فرهنگی", 
+                    role: "مدیر محتوا",
+                    type: "cultural"
+                }
+            ]
+        };
+
+        // اطلاعات دانش آموزان - اصلاح شده
+        let students = [
+            { 
+                id: 1, 
+                name: "محمد رضایی", 
+                code: "0023456789", 
+                father: "احمد", 
+                grade: "10", 
+                field: "riazi", 
+                grades: {
+                    "midterm1": {
+                        "riazi": { continuous: 18, exam: 17, final: 17.5 },
+                        "farsi": { continuous: 16, exam: 15, final: 15.5 },
+                        "shimi": { continuous: 19, exam: 18, final: 18.5 }
+                    },
+                    "term1": {
+                        "riazi": { continuous: 17, exam: 16, final: 16.5 },
+                        "farsi": { continuous: 15, exam: 14, final: 14.5 },
+                        "shimi": { continuous: 18, exam: 17, final: 17.5 }
+                    },
+                    "midterm2": {},
+                    "term2": {}
+                },
+                reportConfirmed: true,
+                username: "0023456789",
+                password: "0023456789"
+            },
+            { 
+                id: 2, 
+                name: "فاطمه زارعی", 
+                code: "0023456790", 
+                father: "محمد", 
+                grade: "10", 
+                field: "tajrobi", 
+                grades: {
+                    "midterm1": {
+                        "riazi": { continuous: 16, exam: 15, final: 15.5 },
+                        "farsi": { continuous: 17, exam: 16, final: 16.5 },
+                        "zist": { continuous: 19, exam: 18, final: 18.5 }
+                    },
+                    "term1": {},
+                    "midterm2": {},
+                    "term2": {}
+                },
+                reportConfirmed: true,
+                username: "0023456790",
+                password: "0023456790"
+            },
+            { 
+                id: 3, 
+                name: "امیر حسینی", 
+                code: "0023456791", 
+                father: "حسین", 
+                grade: "11", 
+                field: "riazi", 
+                grades: {
+                    "midterm1": {
+                        "riazi": { continuous: 17, exam: 16, final: 16.5 },
+                        "farsi": { continuous: 15, exam: 14, final: 14.5 },
+                        "shimi": { continuous: 18, exam: 17, final: 17.5 }
+                    },
+                    "term1": {},
+                    "midterm2": {},
+                    "term2": {}
+                },
+                reportConfirmed: true,
+                username: "0023456791",
+                password: "0023456791"
+            }
+        ];
+
+        // اطلاعات معلمین
+        let teachers = [
+            { 
+                id: 1, 
+                name: "امید بیرامی", 
+                username: "shimi", 
+                password: "shimi123", 
+                role: "دبیر شیمی", 
+                subjects: ["shimi"] 
+            },
+            { 
+                id: 2, 
+                name: "محمد حسینی", 
+                username: "riazi", 
+                password: "riazi123", 
+                role: "دبیر ریاضی", 
+                subjects: ["riazi", "hendese"] 
+            }
+        ];
+
+        // اطلاعات مطالب و کامنت‌ها
+        let posts = [
+            {
+                id: 1,
+                title: "برگزاری جشنواره علمی دانش آموزی",
+                content: "جشنواره علمی سالانه مدرسه با حضور دانش آموزان ممتاز برگزار خواهد شد. این جشنواره در تاریخ ۱۵ بهمن ماه در سالن اجتماعات مدرسه برگزار می‌شود و دانش آموزان می‌توانند پروژه‌های علمی خود را ارائه دهند.",
+                type: "event",
+                date: "۱۴۰۲/۱۰/۰۵",
+                comments: [
+                    {
+                        id: 1,
+                        author: "والدین دانش آموز",
+                        text: "با تشکر از زحمات کادر مدرسه برای برگزاری این جشنواره ارزشمند",
+                        date: "۱۴۰۲/۱۰/۰۶",
+                        approved: true
+                    },
+                    {
+                        id: 2,
+                        author: "دانش آموز",
+                        text: "چه تاریخی دقیقاً برگزار میشه؟ ممنون میشم تاریخ دقیق رو اعلام کنید",
+                        date: "۱۴۰۲/۱۰/۰۷",
+                        approved: false
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "افتتاح آزمایشگاه جدید",
+                content: "آزمایشگاه جدید شیمی با امکانات پیشرفته و تجهیزات به روز افتتاح شد. این آزمایشگاه با سرمایه‌گذاری مدرسه و کمک اولیاء محترم تجهیز شده و امکان انجام آزمایش‌های پیشرفته را برای دانش آموزان فراهم می‌کند.",
+                type: "news",
+                date: "۱۴۰۲/۱۰/۰۱",
+                comments: []
+            },
+            {
+                id: 3,
+                title: "برگزاری اردوی علمی",
+                content: "اردوی علمی بازدید از موزه علوم و فناوری برای دانش آموزان پایه دهم در تاریخ ۲۰ دی ماه برگزار خواهد شد. این اردو با هدف آشنایی دانش آموزان با دستاوردهای علمی کشور برنامه‌ریزی شده است.",
+                type: "announcement",
+                date: "۱۴۰۲/۰۹/۲۵",
+                comments: [
+                    {
+                        id: 3,
+                        author: "اولیاء",
+                        text: "با سلام، هزینه این اردو چقدر خواهد بود؟",
+                        date: "۱۴۰۲/۰۹/۲۶",
+                        approved: true
+                    }
+                ]
+            }
+        ];
+
+        let currentUser = null;
+
+        // نمایش نوتیفیکیشن
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            const text = document.getElementById('notificationText');
+            
+            text.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // مدیریت منوی اصلی سایت
+        function setupMainNavigation() {
+            document.querySelectorAll('.nav-menu a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // حذف کلاس active از همه لینک‌ها
+                    document.querySelectorAll('.nav-menu a').forEach(l => l.classList.remove('active'));
+                    // اضافه کردن کلاس active به لینک کلیک شده
+                    this.classList.add('active');
+                    
+                    // مخفی کردن همه بخش‌ها
+                    document.querySelectorAll('.content-section').forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    
+                    // نمایش بخش مربوطه
+                    const sectionId = this.getAttribute('data-section') + '-section';
+                    const targetSection = document.getElementById(sectionId);
+                    if (targetSection) {
+                        targetSection.classList.add('active');
+                        
+                        // اگر بخش مطالب است، مطالب را بارگذاری کن
+                        if (sectionId === 'content-section') {
+                            loadPostsForVisitors();
+                        }
+                    }
+                });
+            });
+        }
+
+        // مدیریت تب‌های لاگین
+        function setupLoginTabs() {
+            document.querySelectorAll('.login-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabType = this.getAttribute('data-tab');
+                    
+                    // غیرفعال کردن همه تب‌ها
+                    document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.login-form').forEach(f => f.classList.remove('active'));
+                    
+                    // فعال کردن تب انتخاب شده
+                    this.classList.add('active');
+                    document.getElementById(tabType + 'LoginForm').classList.add('active');
+                });
+            });
+        }
+
+        // مدیریت لاگین معلمین
+        function handleTeacherLogin(e) {
+            e.preventDefault();
+            const username = document.querySelector('#teacherLoginForm input[name="username"]').value;
+            const password = document.querySelector('#teacherLoginForm input[name="password"]').value;
+            
+            const user = users.teachers.find(u => u.username === username && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                showManagementSystem('teacher');
+                showNotification(`خوش آمدید ${user.name}`);
+            } else {
+                alert('نام کاربری یا رمز عبور اشتباه است');
+            }
+        }
+
+        // مدیریت لاگین فرهنگی
+        function handleCulturalLogin(e) {
+            e.preventDefault();
+            const username = document.querySelector('#culturalLoginForm input[name="username"]').value;
+            const password = document.querySelector('#culturalLoginForm input[name="password"]').value;
+            
+            const user = users.cultural.find(u => u.username === username && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                showManagementSystem('cultural');
+                showNotification(`خوش آمدید ${user.name}`);
+            } else {
+                alert('نام کاربری یا رمز عبور اشتباه است');
+            }
+        }
+
+        // نمایش سیستم مدیریت
+        function showManagementSystem(type) {
+            // مخفی کردن صفحات دیگر
+            document.getElementById('mainSite').style.display = 'none';
+            document.getElementById('loginPage').style.display = 'none';
+            
+            if (type === 'teacher') {
+                document.getElementById('managementSystem').style.display = 'block';
+                document.getElementById('systemTitle').textContent = 'سامانه مدیریت مدرسه';
+                document.getElementById('navbarTitle').textContent = 'سامانه مدیریت مدرسه امام حسن مجتبی';
+                document.getElementById('userName').textContent = currentUser.name;
+                document.getElementById('userRole').textContent = currentUser.role;
+                setupTeacherManagementSystem();
+            } else if (type === 'cultural') {
+                document.getElementById('contentManagementSystem').style.display = 'block';
+                document.getElementById('contentUserName').textContent = currentUser.name;
+                document.getElementById('contentUserRole').textContent = currentUser.role;
+                setupContentManagementSystem();
+            }
+        }
+
+        // تنظیم سیستم مدیریت معلمین - اصلاح شده برای تفکیک دسترسی‌ها
+        function setupTeacherManagementSystem() {
+            // ایجاد منوی مدیریت بر اساس سطح دسترسی کاربر
+            let menuItems = [];
+            
+            if (currentUser.permissions.includes("all")) {
+                // مدیر - دسترسی کامل
+                menuItems = [
+                    { id: 'dashboard', icon: 'fas fa-tachometer-alt', text: 'پیشخوان' },
+                    { id: 'students', icon: 'fas fa-user-graduate', text: 'مدیریت دانش آموزان' },
+                    { id: 'teachers', icon: 'fas fa-chalkboard-teacher', text: 'مدیریت معلمین' },
+                    { id: 'grades', icon: 'fas fa-edit', text: 'ثبت نمرات' },
+                    { id: 'report-confirm', icon: 'fas fa-check-circle', text: 'تایید کارنامه‌ها' },
+                    { id: 'report-display', icon: 'fas fa-file-alt', text: 'نمایش کارنامه‌ها' }
+                ];
+            } else {
+                // معلم - فقط دسترسی به ثبت نمرات
+                menuItems = [
+                    { id: 'dashboard', icon: 'fas fa-tachometer-alt', text: 'پیشخوان' },
+                    { id: 'grades', icon: 'fas fa-edit', text: 'ثبت نمرات' }
+                ];
+            }
+            
+            const menuContainer = document.getElementById('managementMenu');
+            menuContainer.innerHTML = menuItems.map(item => `
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-section="${item.id}">
+                        <i class="${item.icon}"></i>${item.text}
+                    </a>
+                </li>
+            `).join('');
+            
+            // اضافه کردن event listener برای منو
+            menuContainer.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // غیرفعال کردن همه لینک‌ها
+                    menuContainer.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                    // فعال کردن لینک انتخاب شده
+                    this.classList.add('active');
+                    
+                    // مخفی کردن همه بخش‌ها
+                    document.querySelectorAll('.section').forEach(section => section.classList.remove('active'));
+                    // نمایش بخش انتخاب شده
+                    document.getElementById(this.getAttribute('data-section')).classList.add('active');
+                    
+                    // بارگذاری محتوای بخش
+                    loadSectionContent(this.getAttribute('data-section'));
+                });
+            });
+            
+            // فعال کردن اولین آیتم منو
+            const firstLink = menuContainer.querySelector('.nav-link');
+            if (firstLink) {
+                firstLink.classList.add('active');
+                loadSectionContent(firstLink.getAttribute('data-section'));
+            }
+        }
+
+        // تنظیم سیستم مدیریت مطالب
+        function setupContentManagementSystem() {
+            // ایجاد منوی مدیریت مطالب
+            const menuItems = [
+                { id: 'contentDashboard', icon: 'fas fa-tachometer-alt', text: 'پیشخوان' },
+                { id: 'contentPosts', icon: 'fas fa-newspaper', text: 'مدیریت مطالب' },
+                { id: 'contentComments', icon: 'fas fa-comments', text: 'مدیریت نظرات' }
+            ];
+            
+            const menuContainer = document.getElementById('contentManagementMenu');
+            menuContainer.innerHTML = menuItems.map(item => `
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-section="${item.id}">
+                        <i class="${item.icon}"></i>${item.text}
+                    </a>
+                </li>
+            `).join('');
+            
+            // اضافه کردن event listener برای منو
+            menuContainer.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // غیرفعال کردن همه لینک‌ها
+                    menuContainer.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                    // فعال کردن لینک انتخاب شده
+                    this.classList.add('active');
+                    
+                    // مخفی کردن همه بخش‌ها
+                    document.querySelectorAll('.section').forEach(section => section.classList.remove('active'));
+                    // نمایش بخش انتخاب شده
+                    document.getElementById(this.getAttribute('data-section')).classList.add('active');
+                    
+                    // بارگذاری محتوای بخش
+                    loadContentSection(this.getAttribute('data-section'));
+                });
+            });
+            
+            // فعال کردن اولین آیتم منو
+            const firstLink = menuContainer.querySelector('.nav-link');
+            if (firstLink) {
+                firstLink.classList.add('active');
+                loadContentSection(firstLink.getAttribute('data-section'));
+            }
+        }
+
+        // بارگذاری محتوای بخش‌های مدیریت مدرسه - اصلاح شده برای تفکیک دسترسی‌ها
+        function loadSectionContent(section) {
+            // اگر کاربر معلم است و سعی در دسترسی به بخش‌های غیرمجاز دارد
+            if (!currentUser.permissions.includes("all") && 
+                (section === 'students' || section === 'teachers' || section === 'report-confirm' || section === 'report-display')) {
+                showNotification('شما دسترسی لازم برای مشاهده این بخش را ندارید');
+                document.getElementById('dashboard').classList.add('active');
+                document.getElementById(section).classList.remove('active');
+                loadDashboard();
+                return;
+            }
+            
+            switch(section) {
+                case 'dashboard':
+                    loadDashboard();
+                    break;
+                case 'students':
+                    loadStudents();
+                    break;
+                case 'teachers':
+                    loadTeachers();
+                    break;
+                case 'grades':
+                    loadGradesSection();
+                    break;
+                case 'report-confirm':
+                    loadReportConfirm();
+                    break;
+                case 'report-display':
+                    loadReportDisplay();
+                    break;
+            }
+        }
+
+        // بارگذاری محتوای بخش‌های مدیریت مطالب
+        function loadContentSection(section) {
+            switch(section) {
+                case 'contentDashboard':
+                    loadContentDashboard();
+                    break;
+                case 'contentPosts':
+                    loadContentPosts();
+                    break;
+                case 'contentComments':
+                    loadContentComments();
+                    break;
+            }
+        }
+
+        // بارگذاری پیشخوان مدیریت مدرسه - اصلاح شده برای تفکیک دسترسی‌ها
+        function loadDashboard() {
+            const dashboardContent = document.getElementById('dashboardContent');
+            
+            let stats = [];
+            
+            if (currentUser.permissions.includes("all")) {
+                // مدیر - آمار کامل
+                stats = [
+                    { icon: 'fas fa-user-graduate', number: students.length, label: 'تعداد دانش آموزان' },
+                    { icon: 'fas fa-chalkboard-teacher', number: teachers.length, label: 'تعداد معلمین' },
+                    { icon: 'fas fa-check-circle', number: students.filter(s => s.reportConfirmed).length, label: 'کارنامه‌های تایید شده' },
+                    { icon: 'fas fa-clock', number: students.filter(s => !s.reportConfirmed).length, label: 'کارنامه‌های در انتظار' }
+                ];
+            } else {
+                // معلم - آمار محدود
+                stats = [
+                    { icon: 'fas fa-user-graduate', number: students.length, label: 'تعداد دانش آموزان' },
+                    { icon: 'fas fa-check-circle', number: students.filter(s => s.reportConfirmed).length, label: 'کارنامه‌های تایید شده' },
+                    { icon: 'fas fa-edit', number: (currentUser.subjects || []).length, label: 'تعداد دروس تدریس' }
+                ];
+            }
+            
+            dashboardContent.innerHTML = stats.map(stat => `
+                <div class="col-md-${currentUser.permissions.includes("all") ? '3' : '4'}">
+                    <div class="stats-card">
+                        <div class="stats-icon">
+                            <i class="${stat.icon}"></i>
+                        </div>
+                        <div class="stats-number">${stat.number}</div>
+                        <div class="stats-label">${stat.label}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // بارگذاری پیشخوان مدیریت مطالب
+        function loadContentDashboard() {
+            const dashboardContent = document.getElementById('contentDashboardContent');
+            
+            const totalComments = posts.reduce((sum, post) => sum + post.comments.length, 0);
+            const approvedComments = posts.reduce((sum, post) => sum + post.comments.filter(c => c.approved).length, 0);
+            const pendingComments = totalComments - approvedComments;
+            
+            const stats = [
+                { icon: 'fas fa-newspaper', number: posts.length, label: 'تعداد مطالب' },
+                { icon: 'fas fa-comments', number: totalComments, label: 'تعداد نظرات' },
+                { icon: 'fas fa-check-circle', number: approvedComments, label: 'نظرات تایید شده' },
+                { icon: 'fas fa-clock', number: pendingComments, label: 'نظرات در انتظار' }
+            ];
+            
+            dashboardContent.innerHTML = stats.map(stat => `
+                <div class="col-md-3">
+                    <div class="stats-card">
+                        <div class="stats-icon">
+                            <i class="${stat.icon}"></i>
+                        </div>
+                        <div class="stats-number">${stat.number}</div>
+                        <div class="stats-label">${stat.label}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // بارگذاری دانش آموزان
+        function loadStudents() {
+            const studentsTable = document.getElementById('studentsTable');
+            studentsTable.innerHTML = students.map(student => `
+                <tr>
+                    <td>${student.name}</td>
+                    <td>${student.code}</td>
+                    <td>${student.father}</td>
+                    <td>${student.grade}</td>
+                    <td>${getFieldName(student.field)}</td>
+                    <td>
+                        <button class="btn btn-sm btn-primary" onclick="viewStudentDetails(${student.id})">
+                            <i class="fas fa-eye"></i> مشاهده
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteStudent(${student.id})">
+                            <i class="fas fa-trash"></i> حذف
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // مشاهده جزئیات دانش آموز
+        function viewStudentDetails(studentId) {
+            const student = students.find(s => s.id === studentId);
+            const detailsContainer = document.getElementById('studentDetails');
+            
+            detailsContainer.innerHTML = `
+                <h4>جزئیات دانش آموز: ${student.name}</h4>
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>کد ملی:</strong> ${student.code}</p>
+                        <p><strong>نام پدر:</strong> ${student.father}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>پایه:</strong> ${student.grade}</p>
+                        <p><strong>رشته:</strong> ${getFieldName(student.field)}</p>
+                    </div>
+                </div>
+                <button class="btn btn-secondary mt-3" onclick="document.getElementById('studentDetails').style.display = 'none'">
+                    بستن
+                </button>
+            `;
+            detailsContainer.style.display = 'block';
+        }
+
+        // حذف دانش آموز
+        function deleteStudent(studentId) {
+            if (confirm('آیا از حذف این دانش آموز اطمینان دارید؟')) {
+                students = students.filter(s => s.id !== studentId);
+                loadStudents();
+                loadDashboard();
+                showNotification('دانش آموز با موفقیت حذف شد');
+            }
+        }
+
+        // ایجاد دانش آموز جدید
+        function saveNewStudent() {
+            const name = document.getElementById('studentName').value;
+            const code = document.getElementById('studentCode').value;
+            const father = document.getElementById('studentFather').value;
+            const grade = document.getElementById('studentGrade').value;
+            const field = document.getElementById('studentField').value;
+            
+            if (!name || !code || !father || !grade || !field) {
+                alert('لطفاً تمام فیلدهای ضروری را پر کنید');
+                return;
+            }
+            
+            // بررسی تکراری نبودن کد ملی
+            if (students.find(s => s.code === code)) {
+                alert('دانش آموزی با این کد ملی قبلاً ثبت شده است');
+                return;
+            }
+            
+            const newStudent = {
+                id: Date.now(),
+                name,
+                code,
+                father,
+                grade,
+                field,
+                grades: {
+                    "midterm1": {},
+                    "term1": {},
+                    "midterm2": {},
+                    "term2": {}
+                },
+                reportConfirmed: false,
+                username: code,
+                password: code
+            };
+            
+            students.push(newStudent);
+            
+            bootstrap.Modal.getInstance(document.getElementById('studentModal')).hide();
+            loadStudents();
+            loadDashboard();
+            showNotification('دانش آموز جدید با موفقیت افزوده شد');
+        }
+
+        // بارگذاری معلمین
+        function loadTeachers() {
+            const teachersTable = document.getElementById('teachersTable');
+            teachersTable.innerHTML = teachers.map(teacher => `
+                <tr>
+                    <td>${teacher.name}</td>
+                    <td>${teacher.username}</td>
+                    <td>${teacher.role}</td>
+                    <td>${teacher.subjects.map(s => getSubjectName(s)).join(', ')}</td>
+                    <td>
+                        <button class="btn btn-sm btn-warning" onclick="editTeacher(${teacher.id})">
+                            <i class="fas fa-edit"></i> ویرایش
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteTeacher(${teacher.id})">
+                            <i class="fas fa-trash"></i> حذف
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // ویرایش معلم
+        function editTeacher(teacherId) {
+            const teacher = teachers.find(t => t.id === teacherId);
+            if (!teacher) return;
+            
+            document.getElementById('teacherModalTitle').textContent = 'ویرایش معلم';
+            document.getElementById('teacherId').value = teacher.id;
+            document.getElementById('teacherName').value = teacher.name;
+            document.getElementById('teacherUsername').value = teacher.username;
+            document.getElementById('teacherPassword').value = teacher.password;
+            document.getElementById('teacherRole').value = teacher.role;
+            
+            // تیک زدن دروس مربوطه
+            const subjectsContainer = document.getElementById('subjectsCheckbox');
+            subjectsContainer.innerHTML = '';
+            
+            const allSubjects = [...new Set(Object.values(subjectsByGradeField).flat().map(s => s.id))];
+            allSubjects.forEach(subjectId => {
+                const subjectName = getSubjectName(subjectId);
+                const isChecked = teacher.subjects.includes(subjectId);
+                
+                const checkbox = document.createElement('div');
+                checkbox.className = 'form-check form-check-inline subject-checkbox';
+                checkbox.innerHTML = `
+                    <input class="form-check-input" type="checkbox" id="subject-${subjectId}" value="${subjectId}" ${isChecked ? 'checked' : ''}>
+                    <label class="form-check-label" for="subject-${subjectId}">${subjectName}</label>
+                `;
+                subjectsContainer.appendChild(checkbox);
+            });
+            
+            const teacherModal = new bootstrap.Modal(document.getElementById('teacherModal'));
+            teacherModal.show();
+        }
+
+        // حذف معلم
+        function deleteTeacher(teacherId) {
+            if (confirm('آیا از حذف این معلم اطمینان دارید؟')) {
+                teachers = teachers.filter(t => t.id !== teacherId);
+                loadTeachers();
+                loadDashboard();
+                showNotification('معلم با موفقیت حذف شد');
+            }
+        }
+
+        // ذخیره معلم
+        function saveTeacher() {
+            const teacherId = document.getElementById('teacherId').value;
+            const name = document.getElementById('teacherName').value;
+            const username = document.getElementById('teacherUsername').value;
+            const password = document.getElementById('teacherPassword').value;
+            const role = document.getElementById('teacherRole').value;
+            
+            // جمع‌آوری دروس انتخاب شده
+            const selectedSubjects = [];
+            document.querySelectorAll('#subjectsCheckbox input:checked').forEach(checkbox => {
+                selectedSubjects.push(checkbox.value);
+            });
+            
+            if (!name || !username || !password || !role) {
+                alert('لطفاً تمام فیلدهای ضروری را پر کنید');
+                return;
+            }
+            
+            if (teacherId) {
+                // ویرایش معلم موجود
+                const teacherIndex = teachers.findIndex(t => t.id == teacherId);
+                if (teacherIndex !== -1) {
+                    teachers[teacherIndex] = {
+                        ...teachers[teacherIndex],
+                        name,
+                        username,
+                        password,
+                        role,
+                        subjects: selectedSubjects
+                    };
+                    
+                    // به‌روزرسانی در آرایه کاربران
+                    const userIndex = users.teachers.findIndex(u => u.id == teacherId);
+                    if (userIndex !== -1) {
+                        users.teachers[userIndex].subjects = selectedSubjects;
+                    }
+                }
+            } else {
+                // افزودن معلم جدید
+                const newTeacher = {
+                    id: Date.now(),
+                    name,
+                    username,
+                    password,
+                    role,
+                    subjects: selectedSubjects
+                };
+                teachers.push(newTeacher);
+                
+                // افزودن به آرایه کاربران
+                users.teachers.push({
+                    id: newTeacher.id,
+                    username: newTeacher.username,
+                    password: newTeacher.password,
+                    name: newTeacher.name,
+                    role: newTeacher.role,
+                    type: "teacher",
+                    permissions: ["grades"],
+                    subjects: selectedSubjects
+                });
+            }
+            
+            bootstrap.Modal.getInstance(document.getElementById('teacherModal')).hide();
+            loadTeachers();
+            loadDashboard();
+            showNotification(teacherId ? 'معلم با موفقیت ویرایش شد' : 'معلم جدید با موفقیت افزوده شد');
+        }
+
+        // بارگذاری بخش ثبت نمرات - بهبود یافته برای محدود کردن دسترسی معلمین
+        function loadGradesSection() {
+            const gradesSection = document.getElementById('grades');
+            
+            // ایجاد رابط کاربری ثبت نمرات
+            gradesSection.innerHTML = `
+                <h3>ثبت نمرات دانش آموزان</h3>
+                <div class="grade-form">
+                    <div class="grade-period-selector">
+                        <div class="row mb-4">
+                            <div class="col-md-4">
+                                <label class="form-label">پایه</label>
+                                <select class="form-select" id="gradeSelect">
+                                    <option value="">انتخاب پایه</option>
+                                    <option value="10">دهم</option>
+                                    <option value="11">یازدهم</option>
+                                    <option value="12">دوازدهم</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">رشته</label>
+                                <select class="form-select" id="fieldSelect" disabled>
+                                    <option value="">ابتدا پایه را انتخاب کنید</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">دانش آموز</label>
+                                <select class="form-select" id="studentSelect" disabled>
+                                    <option value="">ابتدا پایه و رشته را انتخاب کنید</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="form-label">دوره تحصیلی</label>
+                                <select class="form-select" id="gradePeriod">
+                                    <option value="midterm1">میان نوبت اول</option>
+                                    <option value="term1">نوبت اول</option>
+                                    <option value="midterm2">میان نوبت دوم</option>
+                                    <option value="term2">نوبت دوم</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="subjectsContainer">
+                        <div class="alert alert-info">
+                            لطفاً ابتدا پایه، رشته و دانش آموز را انتخاب کنید
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between align-items-center mt-4">
+                        <button class="btn btn-success" id="saveGradesBtn">
+                            <i class="fas fa-save me-2"></i>ذخیره نمرات
+                        </button>
+                        <span class="badge bg-primary fs-6" id="averageDisplay">
+                            معدل: ۰
+                        </span>
+                    </div>
+                </div>
+            `;
+            
+            // اضافه کردن event listener برای dropdownها
+            setupGradeInputs();
+        }
+
+        // تنظیم رابط کاربری ثبت نمرات - بهبود یافته برای محدود کردن دسترسی معلمین
+        function setupGradeInputs() {
+            const gradeSelect = document.getElementById('gradeSelect');
+            const fieldSelect = document.getElementById('fieldSelect');
+            const studentSelect = document.getElementById('studentSelect');
+            const gradePeriod = document.getElementById('gradePeriod');
+            
+            gradeSelect.addEventListener('change', function() {
+                const grade = this.value;
+                fieldSelect.innerHTML = '<option value="">انتخاب رشته</option>';
+                studentSelect.innerHTML = '<option value="">ابتدا رشته را انتخاب کنید</option>';
+                studentSelect.disabled = true;
+                
+                if (grade) {
+                    fieldSelect.disabled = false;
+                    const fields = [
+                        { value: 'riazi', text: 'ریاضی' },
+                        { value: 'tajrobi', text: 'تجربی' },
+                        { value: 'ensani', text: 'انسانی' }
+                    ];
+                    
+                    fields.forEach(field => {
+                        const option = document.createElement('option');
+                        option.value = field.value;
+                        option.textContent = field.text;
+                        fieldSelect.appendChild(option);
+                    });
+                } else {
+                    fieldSelect.disabled = true;
+                }
+                
+                document.getElementById('subjectsContainer').innerHTML = `
+                    <div class="alert alert-info">
+                        لطفاً ابتدا پایه، رشته و دانش آموز را انتخاب کنید
+                    </div>
+                `;
+            });
+            
+            fieldSelect.addEventListener('change', function() {
+                const grade = gradeSelect.value;
+                const field = this.value;
+                studentSelect.innerHTML = '<option value="">انتخاب دانش آموز</option>';
+                
+                if (grade && field) {
+                    studentSelect.disabled = false;
+                    const filteredStudents = students.filter(s => s.grade === grade && s.field === field);
+                    
+                    filteredStudents.forEach(student => {
+                        const option = document.createElement('option');
+                        option.value = student.id;
+                        option.textContent = `${student.name} (${student.code})`;
+                        studentSelect.appendChild(option);
+                    });
+                } else {
+                    studentSelect.disabled = true;
+                }
+                
+                document.getElementById('subjectsContainer').innerHTML = `
+                    <div class="alert alert-info">
+                        لطفاً ابتدا دانش آموز را انتخاب کنید
+                    </div>
+                `;
+            });
+            
+            studentSelect.addEventListener('change', function() {
+                const studentId = this.value;
+                const grade = gradeSelect.value;
+                const field = fieldSelect.value;
+                const period = gradePeriod.value;
+                
+                if (studentId && grade && field) {
+                    loadStudentGradesInput(studentId, grade, field, period);
+                }
+            });
+            
+            gradePeriod.addEventListener('change', function() {
+                const studentId = studentSelect.value;
+                const grade = gradeSelect.value;
+                const field = fieldSelect.value;
+                const period = this.value;
+                
+                if (studentId && grade && field) {
+                    loadStudentGradesInput(studentId, grade, field, period);
+                }
+            });
+            
+            // event listener برای ذخیره نمرات
+            document.getElementById('saveGradesBtn').addEventListener('click', saveStudentGrades);
+        }
+
+        // بارگذاری فرم ورود نمرات برای دانش آموز انتخاب شده - بهبود یافته برای محدود کردن دسترسی معلمین
+        function loadStudentGradesInput(studentId, grade, field, period) {
+            const student = students.find(s => s.id == studentId);
+            const key = `${grade}-${field}`;
+            const subjects = subjectsByGradeField[key] || [];
+            
+            // اگر کاربر معلم است، فقط دروسی که اجازه دسترسی دارد را نمایش بده
+            let allowedSubjects = subjects;
+            if (currentUser && currentUser.subjects && currentUser.subjects.length > 0) {
+                allowedSubjects = subjects.filter(subject => 
+                    currentUser.subjects.includes(subject.id)
+                );
+            }
+            
+            let gradesHTML = `
+                <h4>نمرات دانش آموز: ${student.name} - ${getPeriodName(period)}</h4>
+                <div class="grade-input-container">
+            `;
+            
+            if (allowedSubjects.length === 0) {
+                gradesHTML += `
+                    <div class="alert alert-warning">
+                        شما دسترسی لازم برای ثبت نمرات در این پایه و رشته را ندارید.
+                    </div>
+                `;
+            } else {
+                allowedSubjects.forEach(subject => {
+                    const currentGrades = student.grades[period] && student.grades[period][subject.id] ? student.grades[period][subject.id] : { continuous: '', exam: '', final: '' };
+                    
+                    gradesHTML += `
+                        <div class="grade-input-row">
+                            <label>${subject.name} (ضریب: ${subject.coefficient})</label>
+                            <div class="d-flex align-items-center">
+                                <span class="me-2">مستمر:</span>
+                                <input type="number" class="grade-input-small continuous-grade" 
+                                       data-subject="${subject.id}" 
+                                       min="0" max="20" step="0.25" 
+                                       value="${currentGrades.continuous || ''}"
+                                       placeholder="۰-۲۰">
+                                <span class="me-2 ms-3">برگه:</span>
+                                <input type="number" class="grade-input-small exam-grade" 
+                                       data-subject="${subject.id}" 
+                                       min="0" max="20" step="0.25" 
+                                       value="${currentGrades.exam || ''}"
+                                       placeholder="۰-۲۰">
+                                <span class="me-2 ms-3">نهایی:</span>
+                                <input type="number" class="grade-input-small final-grade grade-final" 
+                                       data-subject="${subject.id}" 
+                                       min="0" max="20" step="0.25" 
+                                       value="${currentGrades.final || ''}"
+                                       placeholder="۰-۲۰" readonly>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            
+            gradesHTML += `</div>`;
+            document.getElementById('subjectsContainer').innerHTML = gradesHTML;
+            
+            // اضافه کردن event listener برای محاسبه نمره نهایی
+            document.querySelectorAll('.continuous-grade, .exam-grade').forEach(input => {
+                input.addEventListener('input', calculateFinalGrade);
+            });
+            
+            // محاسبه نمرات نهایی اولیه
+            document.querySelectorAll('.grade-input-row').forEach(row => {
+                calculateFinalGradeForRow(row);
+            });
+            
+            calculateStudentAverageFromInputs();
+        }
+
+        // محاسبه نمره نهایی برای یک ردیف
+        function calculateFinalGradeForRow(row) {
+            const continuousInput = row.querySelector('.continuous-grade');
+            const examInput = row.querySelector('.exam-grade');
+            const finalInput = row.querySelector('.final-grade');
+            
+            if (continuousInput && examInput && finalInput) {
+                const continuous = parseFloat(continuousInput.value) || 0;
+                const exam = parseFloat(examInput.value) || 0;
+                
+                // محاسبه نمره نهایی (میانگین مستمر و برگه)
+                const final = (continuous + exam) / 2;
+                
+                if (!isNaN(final) && final > 0) {
+                    finalInput.value = final.toFixed(2);
+                } else {
+                    finalInput.value = '';
+                }
+            }
+        }
+
+        // محاسبه نمره نهایی برای همه دروس
+        function calculateFinalGrade() {
+            const row = this.closest('.grade-input-row');
+            calculateFinalGradeForRow(row);
+            calculateStudentAverageFromInputs();
+        }
+
+        // محاسبه معدل از روی نمرات وارد شده
+        function calculateStudentAverageFromInputs() {
+            const rows = document.querySelectorAll('.grade-input-row');
+            let totalWeighted = 0;
+            let totalCoefficient = 0;
+            
+            rows.forEach(row => {
+                const finalInput = row.querySelector('.final-grade');
+                const grade = parseFloat(finalInput.value);
+                
+                if (!isNaN(grade) && grade > 0) {
+                    const subjectId = finalInput.getAttribute('data-subject');
+                    const gradeValue = document.getElementById('gradeSelect').value;
+                    const fieldValue = document.getElementById('fieldSelect').value;
+                    const key = `${gradeValue}-${fieldValue}`;
+                    const subjects = subjectsByGradeField[key] || [];
+                    const subject = subjects.find(s => s.id === subjectId);
+                    
+                    if (subject) {
+                        totalWeighted += grade * subject.coefficient;
+                        totalCoefficient += subject.coefficient;
+                    }
+                }
+            });
+            
+            const average = totalCoefficient > 0 ? (totalWeighted / totalCoefficient).toFixed(2) : '۰';
+            document.getElementById('averageDisplay').textContent = `معدل: ${average}`;
+        }
+
+        // ذخیره نمرات دانش آموز
+        function saveStudentGrades() {
+            const studentId = document.getElementById('studentSelect').value;
+            const period = document.getElementById('gradePeriod').value;
+            
+            if (!studentId) {
+                alert('لطفاً دانش آموزی را انتخاب کنید');
+                return;
+            }
+            
+            const student = students.find(s => s.id == studentId);
+            const rows = document.querySelectorAll('.grade-input-row');
+            
+            // اطمینان از وجود دوره در student.grades
+            if (!student.grades[period]) {
+                student.grades[period] = {};
+            }
+            
+            rows.forEach(row => {
+                const subjectId = row.querySelector('.final-grade').getAttribute('data-subject');
+                const continuous = parseFloat(row.querySelector('.continuous-grade').value);
+                const exam = parseFloat(row.querySelector('.exam-grade').value);
+                const final = parseFloat(row.querySelector('.final-grade').value);
+                
+                if (!isNaN(continuous) && !isNaN(exam) && !isNaN(final)) {
+                    student.grades[period][subjectId] = {
+                        continuous: continuous,
+                        exam: exam,
+                        final: final
+                    };
+                } else if (student.grades[period][subjectId]) {
+                    delete student.grades[period][subjectId];
+                }
+            });
+            
+            showNotification('نمرات با موفقیت ذخیره شد');
+            calculateStudentAverageFromInputs();
+        }
+
+        // بارگذاری بخش تایید کارنامه‌ها
+        function loadReportConfirm() {
+            const tableBody = document.getElementById('reportConfirmTable');
+            tableBody.innerHTML = students.map(student => `
+                <tr>
+                    <td>${student.name}</td>
+                    <td>${student.code}</td>
+                    <td>${student.grade}</td>
+                    <td>${getFieldName(student.field)}</td>
+                    <td>
+                        <span class="badge ${student.reportConfirmed ? 'bg-success' : 'bg-warning'}">
+                            ${student.reportConfirmed ? 'تایید شده' : 'در انتظار تایید'}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm ${student.reportConfirmed ? 'btn-warning' : 'btn-success'}" 
+                                onclick="toggleReportConfirm(${student.id})">
+                            <i class="fas ${student.reportConfirmed ? 'fa-times' : 'fa-check'} me-1"></i>
+                            ${student.reportConfirmed ? 'لغو تایید' : 'تایید کارنامه'}
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // تابع تایید/لغو تایید کارنامه
+        function toggleReportConfirm(studentId) {
+            const student = students.find(s => s.id === studentId);
+            if (student) {
+                student.reportConfirmed = !student.reportConfirmed;
+                loadReportConfirm();
+                showNotification(`کارنامه ${student.name} ${student.reportConfirmed ? 'تایید شد' : 'لغو تایید شد'}`);
+            }
+        }
+
+        // بارگذاری بخش نمایش کارنامه‌ها
+        function loadReportDisplay() {
+            const reportsContainer = document.getElementById('reportsContainer');
+            reportsContainer.innerHTML = `
+                <div class="alert alert-info">
+                    لطفاً پایه، رشته و دوره تحصیلی مورد نظر را انتخاب کرده و سپس دکمه "بارگذاری کارنامه‌ها" را بزنید.
+                </div>
+            `;
+            
+            // تنظیم event listener برای دکمه بارگذاری کارنامه‌ها
+            document.getElementById('loadReportsBtn').addEventListener('click', loadReports);
+            
+            // تنظیم event listener برای dropdownهای گزارش
+            const reportGradeSelect = document.getElementById('reportGradeSelect');
+            const reportFieldSelect = document.getElementById('reportFieldSelect');
+            
+            reportGradeSelect.addEventListener('change', function() {
+                const grade = this.value;
+                reportFieldSelect.innerHTML = '<option value="">انتخاب رشته</option>';
+                
+                if (grade) {
+                    reportFieldSelect.disabled = false;
+                    const fields = [
+                        { value: 'riazi', text: 'ریاضی' },
+                        { value: 'tajrobi', text: 'تجربی' },
+                        { value: 'ensani', text: 'انسانی' }
+                    ];
+                    
+                    fields.forEach(field => {
+                        const option = document.createElement('option');
+                        option.value = field.value;
+                        option.textContent = field.text;
+                        reportFieldSelect.appendChild(option);
+                    });
+                } else {
+                    reportFieldSelect.disabled = true;
+                }
+            });
+        }
+
+        // بارگذاری کارنامه‌ها
+        function loadReports() {
+            const grade = document.getElementById('reportGradeSelect').value;
+            const field = document.getElementById('reportFieldSelect').value;
+            const period = document.getElementById('reportPeriodSelect').value;
+            
+            if (!grade || !field) {
+                alert('لطفاً پایه و رشته را انتخاب کنید');
+                return;
+            }
+            
+            const filteredStudents = students.filter(s => s.grade === grade && s.field === field);
+            const reportsContainer = document.getElementById('reportsContainer');
+            
+            if (filteredStudents.length === 0) {
+                reportsContainer.innerHTML = '<div class="alert alert-warning">هیچ دانش آموزی با این مشخصات یافت نشد.</div>';
+                return;
+            }
+            
+            let reportsHTML = `
+                <h4>کارنامه‌های ${getPeriodName(period)} - پایه ${grade} ${getFieldName(field)}</h4>
+            `;
+            
+            filteredStudents.forEach(student => {
+                const studentGrades = student.grades[period] || {};
+                const average = calculateStudentAverageForPeriod(student, period);
+                
+                reportsHTML += `
+                    <div class="report-card mt-4">
+                        <div class="report-header">
+                            <h4>${student.name}</h4>
+                            <p>کد ملی: ${student.code} - نام پدر: ${student.father}</p>
+                        </div>
+                        
+                        <table class="report-table">
+                            <thead>
+                                <tr>
+                                    <th>ردیف</th>
+                                    <th>درس</th>
+                                    <th>نمره مستمر</th>
+                                    <th>نمره برگه</th>
+                                    <th>نمره نهایی</th>
+                                    <th>وضعیت</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${Object.entries(studentGrades).map(([subjectId, grades], index) => {
+                                    const subjectName = getSubjectName(subjectId);
+                                    const status = grades.final >= 10 ? 'قبول' : 'مشروط';
+                                    return `
+                                        <tr>
+                                            <td>${index + 1}</td>
+                                            <td>${subjectName}</td>
+                                            <td>${grades.continuous || 'ثبت نشده'}</td>
+                                            <td>${grades.exam || 'ثبت نشده'}</td>
+                                            <td>${grades.final || 'ثبت نشده'}</td>
+                                            <td>${status}</td>
+                                        </tr>
+                                    `;
+                                }).join('')}
+                            </tbody>
+                        </table>
+                        
+                        <div class="alert alert-info text-center">
+                            <h4>معدل: ${average.toFixed(2)}</h4>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between">
+                            <button class="btn btn-primary print-btn" onclick="window.print()">
+                                <i class="fas fa-print me-2"></i> چاپ کارنامه
+                            </button>
+                            <button class="btn btn-warning" onclick="editStudentGrades(${student.id}, '${period}')">
+                                <i class="fas fa-edit me-2"></i> ویرایش نمرات
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            reportsContainer.innerHTML = reportsHTML;
+        }
+
+        // محاسبه معدل دانش آموز برای یک دوره خاص
+        function calculateStudentAverageForPeriod(student, period) {
+            const grades = student.grades[period] || {};
+            let totalWeighted = 0;
+            let totalCoefficient = 0;
+            
+            Object.entries(grades).forEach(([subjectId, gradeData]) => {
+                if (gradeData.final && gradeData.final > 0) {
+                    const key = `${student.grade}-${student.field}`;
+                    const subjects = subjectsByGradeField[key] || [];
+                    const subject = subjects.find(s => s.id === subjectId);
+                    
+                    if (subject) {
+                        totalWeighted += gradeData.final * subject.coefficient;
+                        totalCoefficient += subject.coefficient;
+                    }
+                }
+            });
+            
+            return totalCoefficient > 0 ? (totalWeighted / totalCoefficient) : 0;
+        }
+
+        // ویرایش نمرات دانش آموز
+        function editStudentGrades(studentId, period) {
+            const student = students.find(s => s.id === studentId);
+            if (!student) return;
+            
+            // انتقال به بخش ثبت نمرات و پر کردن فرم
+            document.querySelector('.nav-link[data-section="grades"]').click();
+            
+            // پر کردن dropdownها
+            document.getElementById('gradeSelect').value = student.grade;
+            document.getElementById('gradeSelect').dispatchEvent(new Event('change'));
+            
+            setTimeout(() => {
+                document.getElementById('fieldSelect').value = student.field;
+                document.getElementById('fieldSelect').dispatchEvent(new Event('change'));
+                
+                setTimeout(() => {
+                    document.getElementById('studentSelect').value = student.id;
+                    document.getElementById('studentSelect').dispatchEvent(new Event('change'));
+                    
+                    setTimeout(() => {
+                        document.getElementById('gradePeriod').value = period;
+                        document.getElementById('gradePeriod').dispatchEvent(new Event('change'));
+                    }, 500);
+                }, 500);
+            }, 500);
+            
+            showNotification(`در حال بارگذاری نمرات ${student.name} برای ویرایش...`);
+        }
+
+        // بارگذاری مدیریت مطالب
+        function loadContentPosts() {
+            const container = document.getElementById('postsManagementContainer');
+            
+            container.innerHTML = posts.map(post => `
+                <div class="post-management-card">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h5>${post.title}</h5>
+                            <p class="text-muted">
+                                <i class="fas fa-calendar me-2"></i>${post.date} | 
+                                <i class="fas fa-tag me-2"></i>${getPostTypeName(post.type)} |
+                                <i class="fas fa-comments me-2"></i>${post.comments.length} نظر
+                            </p>
+                            <p>${post.content.substring(0, 150)}...</p>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn btn-sm btn-warning" onclick="editPost(${post.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="deletePost(${post.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // بارگذاری مدیریت کامنت‌ها
+        function loadContentComments() {
+            const container = document.getElementById('commentsManagementContainer');
+            
+            let allComments = [];
+            posts.forEach(post => {
+                post.comments.forEach(comment => {
+                    allComments.push({
+                        ...comment,
+                        postTitle: post.title,
+                        postId: post.id
+                    });
+                });
+            });
+            
+            if (allComments.length === 0) {
+                container.innerHTML = '<div class="alert alert-info">هنوز نظری ثبت نشده است</div>';
+                return;
+            }
+            
+            container.innerHTML = allComments.map(comment => `
+                <div class="comment-management">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <strong>${comment.author}</strong> - 
+                            <span class="text-muted">${comment.date}</span>
+                            <br>
+                            <span class="text-muted">مطلب: ${comment.postTitle}</span>
+                        </div>
+                        <span class="badge ${comment.approved ? 'bg-success' : 'bg-warning'}">
+                            ${comment.approved ? 'تایید شده' : 'در انتظار تایید'}
+                        </span>
+                    </div>
+                    <p class="mt-2">${comment.text}</p>
+                    <div class="comment-actions">
+                        <button class="btn btn-sm ${comment.approved ? 'btn-warning' : 'btn-success'}" 
+                                onclick="toggleCommentApproval(${comment.postId}, ${comment.id})">
+                            <i class="fas ${comment.approved ? 'fa-times' : 'fa-check'} me-1"></i>
+                            ${comment.approved ? 'لغو تایید' : 'تایید نظر'}
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteComment(${comment.postId}, ${comment.id})">
+                            <i class="fas fa-trash me-1"></i> حذف
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // توابع مدیریت مطالب
+        function getPostTypeName(type) {
+            const types = {
+                'news': 'خبر',
+                'event': 'مناسبت',
+                'announcement': 'اطلاعیه'
+            };
+            return types[type] || type;
+        }
+
+        function editPost(postId) {
+            const post = posts.find(p => p.id === postId);
+            if (!post) return;
+            
+            document.getElementById('postModalTitle').textContent = 'ویرایش مطلب';
+            document.getElementById('postId').value = post.id;
+            document.getElementById('postTitle').value = post.title;
+            document.getElementById('postContent').value = post.content;
+            document.getElementById('postType').value = post.type;
+            document.getElementById('postDate').value = post.date;
+            
+            const postModal = new bootstrap.Modal(document.getElementById('postModal'));
+            postModal.show();
+        }
+
+        function deletePost(postId) {
+            if (confirm('آیا از حذف این مطلب اطمینان دارید؟')) {
+                posts = posts.filter(p => p.id !== postId);
+                loadContentPosts();
+                loadContentDashboard();
+                showNotification('مطلب با موفقیت حذف شد');
+            }
+        }
+
+        function toggleCommentApproval(postId, commentId) {
+            const post = posts.find(p => p.id === postId);
+            if (post) {
+                const comment = post.comments.find(c => c.id === commentId);
+                if (comment) {
+                    comment.approved = !comment.approved;
+                    loadContentComments();
+                    loadContentDashboard();
+                    showNotification(`نظر ${comment.approved ? 'تایید' : 'لغو تایید'} شد`);
+                }
+            }
+        }
+
+        function deleteComment(postId, commentId) {
+            if (confirm('آیا از حذف این نظر اطمینان دارید؟')) {
+                const post = posts.find(p => p.id === postId);
+                if (post) {
+                    post.comments = post.comments.filter(c => c.id !== commentId);
+                    loadContentComments();
+                    loadContentDashboard();
+                    showNotification('نظر با موفقیت حذف شد');
+                }
+            }
+        }
+
+        // event listener برای افزودن مطلب جدید
+        document.getElementById('addPostBtn').addEventListener('click', function() {
+            document.getElementById('postModalTitle').textContent = 'افزودن مطلب جدید';
+            document.getElementById('postForm').reset();
+            document.getElementById('postId').value = '';
+            document.getElementById('postDate').value = getCurrentDate();
+            
+            const postModal = new bootstrap.Modal(document.getElementById('postModal'));
+            postModal.show();
+        });
+
+        // event listener برای ذخیره مطلب
+        document.getElementById('savePostBtn').addEventListener('click', function() {
+            const postId = document.getElementById('postId').value;
+            const title = document.getElementById('postTitle').value;
+            const content = document.getElementById('postContent').value;
+            const type = document.getElementById('postType').value;
+            const date = document.getElementById('postDate').value;
+            
+            if (!title || !content || !date) {
+                alert('لطفاً تمام فیلدهای ضروری را پر کنید');
+                return;
+            }
+            
+            if (postId) {
+                // ویرایش مطلب موجود
+                const postIndex = posts.findIndex(p => p.id == postId);
+                if (postIndex !== -1) {
+                    posts[postIndex] = {
+                        ...posts[postIndex],
+                        title,
+                        content,
+                        type,
+                        date
+                    };
+                }
+            } else {
+                // افزودن مطلب جدید
+                const newPost = {
+                    id: Date.now(),
+                    title,
+                    content,
+                    type,
+                    date,
+                    comments: []
+                };
+                posts.push(newPost);
+            }
+            
+            bootstrap.Modal.getInstance(document.getElementById('postModal')).hide();
+            loadContentPosts();
+            loadContentDashboard();
+            showNotification(postId ? 'مطلب با موفقیت ویرایش شد' : 'مطلب جدید با موفقیت افزوده شد');
+        });
+
+        // تابع دریافت تاریخ جاری
+        function getCurrentDate() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            return `${year}/${month}/${day}`;
+        }
+
+        // تابع تغییر رمز عبور - اصلاح شده برای کارکرد صحیح
+        function changePassword() {
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (!currentPassword || !newPassword || !confirmPassword) {
+                alert('لطفاً تمام فیلدها را پر کنید');
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                alert('رمز عبور جدید و تکرار آن مطابقت ندارند');
+                return;
+            }
+            
+            if (currentUser.password !== currentPassword) {
+                alert('رمز عبور فعلی اشتباه است');
+                return;
+            }
+            
+            // تغییر رمز عبور
+            currentUser.password = newPassword;
+            
+            // به‌روزرسانی در آرایه کاربران
+            if (currentUser.type === 'teacher') {
+                const userIndex = users.teachers.findIndex(u => u.id === currentUser.id);
+                if (userIndex !== -1) {
+                    users.teachers[userIndex].password = newPassword;
+                }
+                
+                // به‌روزرسانی در آرایه معلمین
+                const teacherIndex = teachers.findIndex(t => t.id === currentUser.id);
+                if (teacherIndex !== -1) {
+                    teachers[teacherIndex].password = newPassword;
+                }
+            } else if (currentUser.type === 'cultural') {
+                const userIndex = users.cultural.findIndex(u => u.id === currentUser.id);
+                if (userIndex !== -1) {
+                    users.cultural[userIndex].password = newPassword;
+                }
+            }
+            
+            bootstrap.Modal.getInstance(document.getElementById('changePasswordModal')).hide();
+            showNotification('رمز عبور با موفقیت تغییر یافت');
+        }
+
+        // تابع خروج از سیستم
+        function setupLogout() {
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                currentUser = null;
+                document.getElementById('managementSystem').style.display = 'none';
+                document.getElementById('mainSite').style.display = 'block';
+                showNotification('با موفقیت خارج شدید');
+            });
+            
+            document.getElementById('contentLogoutBtn').addEventListener('click', function() {
+                currentUser = null;
+                document.getElementById('contentManagementSystem').style.display = 'none';
+                document.getElementById('mainSite').style.display = 'block';
+                showNotification('با موفقیت خارج شدید');
+            });
+        }
+
+        // توابع کمکی
+        function getFieldName(field) {
+            const fields = {
+                'riazi': 'ریاضی',
+                'tajrobi': 'تجربی',
+                'ensani': 'انسانی'
+            };
+            return fields[field] || field;
+        }
+
+        function getSubjectName(subject) {
+            const subjects = {
+                'riazi': 'ریاضی',
+                'shimi': 'شیمی',
+                'farsi': 'فارسی',
+                'hendese': 'هندسه',
+                'fizik': 'فیزیک',
+                'zaban': 'زبان انگلیسی',
+                'arabi': 'عربی',
+                'dini': 'دینی',
+                'joghrafi': 'جغرافیا',
+                'defaei': 'دفاعی',
+                'suad': 'سواد رسانه',
+                'zist': 'زیست شناسی',
+                'jamee': 'جامعه شناسی',
+                'eghtesad': 'اقتصاد',
+                'tarikh': 'تاریخ',
+                'mantegh': 'منطق',
+                'fanon': 'فنون',
+                'zamin': 'زمین شناسی',
+                'hesaban': 'حسابان',
+                'ensan': 'انسان و محیط',
+                'honar': 'هنر',
+                'amar': 'آمار'
+            };
+            return subjects[subject] || subject;
+        }
+
+        function getPeriodName(period) {
+            const periods = {
+                'midterm1': 'میان نوبت اول',
+                'term1': 'نوبت اول',
+                'midterm2': 'میان نوبت دوم',
+                'term2': 'نوبت دوم'
+            };
+            return periods[period] || period;
+        }
+
+        // نمایش کارنامه دانش آموز - تابع اصلاح شده
+        function showStudentReport(student) {
+            const container = document.getElementById('studentReportCard');
+            
+            // محاسبه معدل برای هر دوره
+            const averages = {};
+            Object.keys(student.grades).forEach(period => {
+                averages[period] = calculateStudentAverageForPeriod(student, period);
+            });
+            
+            // پیدا کردن دوره‌هایی که نمره دارند
+            const periodsWithGrades = Object.keys(student.grades).filter(period => {
+                const grades = student.grades[period];
+                return Object.keys(grades).length > 0;
+            });
+            
+            if (periodsWithGrades.length === 0) {
+                container.innerHTML = `
+                    <div class="alert alert-warning text-center">
+                        <h4>کارنامه‌ای برای شما ثبت نشده است</h4>
+                        <p>لطفاً بعداً مراجعه کنید یا با مسئولین مدرسه تماس بگیرید.</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `
+                    <div class="report-header">
+                        <h3>کارنامه تحصیلی</h3>
+                        <h4>${student.name}</h4>
+                        <p>پایه ${student.grade} ${getFieldName(student.field)} - کد ملی: ${student.code}</p>
+                    </div>
+                    
+                    <div class="student-info mb-4">
+                        <div class="row">
+                            <div class="col-md-6"><strong>نام و نام خانوادگی:</strong> ${student.name}</div>
+                            <div class="col-md-6"><strong>کد ملی:</strong> ${student.code}</div>
+                            <div class="col-md-6"><strong>نام پدر:</strong> ${student.father}</div>
+                            <div class="col-md-6"><strong>پایه و رشته:</strong> پایه ${student.grade} - ${getFieldName(student.field)}</div>
+                        </div>
+                    </div>
+                    
+                    ${periodsWithGrades.map(period => `
+                        <div class="period-section mb-4">
+                            <h5 class="mb-3">${getPeriodName(period)}</h5>
+                            <table class="report-table">
+                                <thead>
+                                    <tr>
+                                        <th>ردیف</th>
+                                        <th>درس</th>
+                                        <th>نمره مستمر</th>
+                                        <th>نمره برگه</th>
+                                        <th>نمره نهایی</th>
+                                        <th>وضعیت</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${Object.entries(student.grades[period]).map(([subjectId, grades], index) => {
+                                        const subjectName = getSubjectName(subjectId);
+                                        const status = grades.final >= 10 ? '<span class="badge bg-success">قبول</span>' : '<span class="badge bg-danger">مشروط</span>';
+                                        return `
+                                            <tr>
+                                                <td>${index + 1}</td>
+                                                <td>${subjectName}</td>
+                                                <td>${grades.continuous || 'ثبت نشده'}</td>
+                                                <td>${grades.exam || 'ثبت نشده'}</td>
+                                                <td>${grades.final || 'ثبت نشده'}</td>
+                                                <td>${status}</td>
+                                            </tr>
+                                        `;
+                                    }).join('')}
+                                </tbody>
+                            </table>
+                            
+                            <div class="alert alert-info text-center mt-3">
+                                <h4>معدل ${getPeriodName(period)}: ${averages[period].toFixed(2)}</h4>
+                            </div>
+                        </div>
+                    `).join('')}
+                    
+                    <div class="d-flex justify-content-center mt-4">
+                        <button class="btn btn-primary print-btn" onclick="window.print()">
+                            <i class="fas fa-print me-2"></i> چاپ کارنامه
+                        </button>
+                    </div>
+                `;
+            }
+            
+            container.style.display = 'block';
+            
+            // اسکرول به کارنامه
+            container.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // بارگذاری مطالب برای بازدیدکنندگان
+        function loadPostsForVisitors() {
+            const container = document.getElementById('postsContainer');
+            container.innerHTML = posts.map(post => `
+                <div class="post-card">
+                    <div class="post-header">
+                        <span class="post-type">${getPostTypeName(post.type)}</span>
+                        <span class="post-date">${post.date}</span>
+                    </div>
+                    <h3 class="post-title">${post.title}</h3>
+                    <div class="post-content">${post.content}</div>
+                    ${post.comments.filter(c => c.approved).length > 0 ? `
+                        <div class="comments-section">
+                            <h5>نظرات (${post.comments.filter(c => c.approved).length})</h5>
+                            ${post.comments.filter(c => c.approved).map(comment => `
+                                <div class="comment">
+                                    <div class="comment-header">
+                                        <span class="comment-author">${comment.author}</span>
+                                        <span class="comment-date">${comment.date}</span>
+                                    </div>
+                                    <p>${comment.text}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+
+        // افکت اسکرول برای المان‌ها
+        function setupScrollAnimations() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            fadeElements.forEach(el => observer.observe(el));
+        }
+
+        // بارگذاری اولیه
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPostsForVisitors();
+            setupLoginTabs();
+            setupLogout();
+            setupMainNavigation();
+            setupScrollAnimations();
+            
+            // مدیریت نمایش بخش‌ها
+            document.getElementById('showLoginBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('mainSite').style.display = 'none';
+                document.getElementById('loginPage').style.display = 'flex';
+            });
+
+            document.getElementById('backToSite').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('mainSite').style.display = 'block';
+            });
+
+            // مدیریت لاگین دانش آموزان - اصلاح شده
+            document.getElementById('studentLoginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = document.getElementById('studentUsername').value;
+                const password = document.getElementById('studentPassword').value;
+                
+                const student = students.find(s => s.username === username && s.password === password);
+                
+                if (student) {
+                    if (student.reportConfirmed) {
+                        showStudentReport(student);
+                        showNotification(`کارنامه ${student.name} با موفقیت بارگذاری شد`);
+                    } else {
+                        document.getElementById('studentReportCard').innerHTML = `
+                            <div class="alert alert-warning text-center">
+                                <h4>کارنامه شما هنوز تایید نشده است</h4>
+                                <p>لطفاً بعداً مراجعه کنید یا با مسئولین مدرسه تماس بگیرید.</p>
+                            </div>
+                        `;
+                        document.getElementById('studentReportCard').style.display = 'block';
+                        document.getElementById('studentReportCard').scrollIntoView({ behavior: 'smooth' });
+                    }
+                } else {
+                    alert('کد ملی یا رمز ورود اشتباه است');
+                }
+            });
+
+            // اضافه کردن event listener برای فرم‌های لاگین
+            document.getElementById('teacherLoginForm').addEventListener('submit', handleTeacherLogin);
+            document.getElementById('culturalLoginForm').addEventListener('submit', handleCulturalLogin);
+            
+            // اضافه کردن event listener برای دکمه آخرین اخبار در صفحه خانه
+            document.getElementById('latestNewsBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // حذف کلاس active از همه لینک‌ها
+                document.querySelectorAll('.nav-menu a').forEach(l => l.classList.remove('active'));
+                // اضافه کردن کلاس active به لینک مطالب روزانه
+                document.querySelector('.nav-menu a[data-section="content"]').classList.add('active');
+                
+                // مخفی کردن همه بخش‌ها
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // نمایش بخش مطالب روزانه
+                document.getElementById('content-section').classList.add('active');
+                
+                // بارگذاری مطالب
+                loadPostsForVisitors();
+            });
+
+            // اضافه کردن event listener برای دکمه ایجاد دانش آموز جدید
+            document.getElementById('saveStudentBtn').addEventListener('click', saveNewStudent);
+            
+            // اضافه کردن event listener برای دکمه ذخیره معلم
+            document.getElementById('saveTeacherBtn').addEventListener('click', saveTeacher);
+            
+            // اضافه کردن event listener برای دکمه تغییر رمز عبور
+            document.getElementById('changePasswordBtn').addEventListener('click', function() {
+                document.getElementById('changePasswordForm').reset();
+                const changePasswordModal = new bootstrap.Modal(document.getElementById('changePasswordModal'));
+                changePasswordModal.show();
+            });
+            
+            document.getElementById('contentChangePasswordBtn').addEventListener('click', function() {
+                document.getElementById('changePasswordForm').reset();
+                const changePasswordModal = new bootstrap.Modal(document.getElementById('changePasswordModal'));
+                changePasswordModal.show();
+            });
+            
+            // اضافه کردن event listener برای ذخیره رمز جدید
+            document.getElementById('savePasswordBtn').addEventListener('click', changePassword);
+        });
+    </script>
+</body>
+</html>
